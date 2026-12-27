@@ -1,0 +1,317 @@
+/* The frame every an app page shares: the sticky header (logo + Menu), the menu, and the fixed footer (who you are +
+   the build). So it relies only on kiosk.css's tokens, and sets its own navy and sizes on the frame itself: a kiosk's
+   charts keep their own --c1 (the chart blue in kiosks/shared/kiosk.css). */
+/* --brand and --brand-bg come from the reader's theme (src/lib/theme.ts); a kiosk has none, so the navy stands. */
+.tc-head, .tc-foot { --c1: var(--brand, #112658); --nav-h: 60px; --foot-h: 46px; }
+/* Whatever the browser scrolls to, a focused button by Tab or a link's target, stops clear of the sticky header and
+   the fixed footer with its wave, never under them */
+html { scroll-padding-top: calc(var(--sat, 0px) + var(--nav-h, 60px) + 12px); scroll-padding-bottom: calc(var(--sab, 0px) + var(--foot-h, 46px) + var(--edge-h, 14px) + 12px); }
+html[data-pad], html[data-embedded] { scroll-padding: 0; }
+
+/* The frame: a sticky header (logo + Menu) and a fixed footer (who you are + the build). Both
+   run the full width; body's 18px side padding is undone with negative margins. Its classes are
+   tc- prefixed where a kiosk might use the plain word (Direct Hit styles a bare .bar). */
+.tc-head { position: sticky; top: 0; z-index: 20; margin: 0 -18px; padding-top: var(--sat);
+           background: var(--sheet); border-bottom: 3px solid var(--c1); }
+.tc-head .tc-bar, .tc-foot .tc-bar { max-width: 1060px; margin: 0 auto; padding: 0 18px; display: flex; align-items: center; gap: 16px; }
+.tc-head .tc-bar { min-height: var(--nav-h); position: relative; }
+.tc-head .brand { font: 700 24px/1 var(--disp); color: var(--c1); text-decoration: none; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }   /* A whole target, 44 tall (the mark's 30 until then) */
+.tc-head .brand img { display: inline-block; width: 30px; height: 30px; }
+/* dark themes set --logo-plate (src/lib/theme.ts): the navy logo on a round of its own paper */
+.tc-head .brand img { background: var(--logo-plate, transparent); border-radius: 50%; padding: var(--logo-pad, 0); }
+/* the wordmark never breaks; when the header cannot hold it and the Menu button (a phone at a large text size), the
+   name gives way with an ellipsis and the Menu button keeps its size, so it never runs off the screen */
+.tc-head .brand { white-space: nowrap; min-width: 0; flex: 0 1 auto; }
+.tc-head .brand .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* the header's square buttons: the app pad, the theme mode and the Menu, 48px square, the brand's border. A pressed
+   one is the tab of the panel that hangs from it: fill and border both in the panel's colour (theme.ts menu()), its
+   foot square, so tab and body are one piece; the app pad and the Menu share that colour. */
+.head-btns { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.head-btn { position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; min-height: 48px; padding: 0; flex: none;
+            color: var(--c1); background: none; border: 2px solid var(--c1); border-radius: 4px; cursor: pointer; touch-action: manipulation; }
+.head-btn svg { display: block; }
+@media (hover: hover) { .head-btn:hover { background: var(--menu-bg, var(--c1)); color: var(--menu-ink, var(--sheet)); border-color: var(--menu-bg, var(--c1)); } }
+.head-btn[aria-expanded="true"] { background: var(--menu-bg, var(--c1)); color: var(--menu-ink, var(--sheet)); border-color: var(--menu-bg, var(--c1));
+                                   border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+@media (max-width: 360px) { .head-btns { gap: 6px; } .head-btn { width: 44px; height: 44px; min-height: 44px; } .tc-head .tc-bar { gap: 8px; } }
+/* The buttons' room kept while the header waits a moment for the account, so nothing moves */
+.head-btns[data-held] { min-height: 48px; min-width: 48px; }
+@media (max-width: 360px) { .head-btns[data-held] { min-height: 44px; min-width: 44px; } }
+.burger { display: inline-grid; gap: 4px; width: 22px; }
+.burger i { display: block; height: 2.5px; background: currentColor; border-radius: 1px; }
+/* the app pad (components/AppPad): the Menu's box and colours, every app's mark on its own ground in a light border */
+.tc-pad { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.tc-pad-dim { position: absolute; left: 0; right: 0; bottom: 0; background: rgb(22 32 43 / .35); pointer-events: auto; }
+.tc-pad-sheet { position: absolute; box-sizing: border-box; overflow: hidden; background: var(--menu-bg, var(--c1)); color: var(--menu-ink, var(--sheet));
+                border-radius: 8px; box-shadow: 0 14px 32px rgb(10 18 40 / .35); pointer-events: auto; animation: tc-pad-drop .16s ease-out; transform-origin: top right; }
+@keyframes tc-pad-drop { from { transform: scaleY(.92); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .tc-pad-sheet { animation: none; } }
+.tc-pad-title { margin: 0 0 10px; font: 700 13px/20px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--menu-quiet, var(--menu-ink, var(--sheet))); }
+.tc-pad-title span { margin-left: 6px; }
+.tc-pad-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tc-pad-app { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 2px; border-radius: 6px; text-decoration: none; color: inherit; min-width: 0;
+              -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* marks only: the name is the link's aria-label, and this tip shows it on hover, on the keyboard's focus and on a
+   long press (PadGrid sets data-tip). Inside the tile, over the mark's foot, so no panel's edge cuts it; the Menu's
+   own pair turned over, which the theme check holds to contrast. */
+.tc-pad-tip { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); box-sizing: border-box; max-width: 100%; width: max-content; padding: 1px 6px;
+              border-radius: 4px; background: var(--menu-ink, var(--sheet)); color: var(--menu-bg, var(--c1)); font: 600 12px/16px var(--sans); text-align: center;
+              overflow-wrap: anywhere; pointer-events: none; opacity: 0; transition: opacity .12s ease-out; }
+@media (hover: hover) { .tc-pad-app:hover .tc-pad-tip { opacity: 1; } }
+.tc-pad-app:focus-visible .tc-pad-tip, .tc-pad-app[data-tip] .tc-pad-tip { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .tc-pad-tip { transition: none; } }
+@media (hover: hover) { .tc-pad-app:hover { background: color-mix(in srgb, var(--menu-ink, #fff) 13%, transparent); } }   /* A touch screen keeps :hover on the last thing tapped */
+.tc-pad-app:focus-visible { outline: 3px solid var(--menu-mark, var(--c3)); outline-offset: 1px; }
+.tc-pad-icon { display: grid; place-items: center; box-sizing: border-box; border-radius: 22%; border: 2px solid rgb(255 255 255 / .9);
+               box-shadow: 0 0 0 1px rgb(0 0 0 / .25), 0 2px 6px rgb(0 0 0 / .25); overflow: hidden; }
+.tc-pad-icon img { display: block; object-fit: contain; }
+.tc-pad-icon b { font: 700 24px/1 var(--disp); }
+.tc-pad-app[aria-current] .tc-pad-icon { border-color: var(--menu-mark, var(--c3)); box-shadow: 0 0 0 2px var(--menu-mark, var(--c3)); }
+/* The full-screen pad, true black edge to edge, the grid inside the safe areas */
+html[data-pad], html[data-pad] body { background: #000; }
+html[data-pad] body { overscroll-behavior: none; }
+.tc-padpage { position: fixed; inset: 0; z-index: 10; box-sizing: border-box; display: grid; place-items: center; overflow: hidden; background: #000; color: #f2f2f2;
+              padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+/* The boot drawer's tab (44 px and its border, on the bottom edge of a page with no footer) keeps its room under the
+   grid, so no tile lies under it. */
+.tc-padpage.boot-room { padding-bottom: calc(var(--sab, 0px) + 53px); }
+/* More apps than the room holds at 36 px a mark. The page scrolls up and down, from its first row to its last, which
+   ends above the page's bottom padding: the safe area, and the boot tab's room where there is a tab. A grid that fits
+   its room, as nearly every pad's does, has nothing to scroll and is as it was. */
+.tc-padpage { overflow-y: auto; }
+.tc-padpage .tc-pad-grid { width: 100%; gap: 14px; }
+.tc-padpage .tc-pad-app { gap: 6px; padding: 8px 0 4px; border-radius: 10px; }
+@media (hover: hover) { .tc-padpage .tc-pad-app:hover { background: rgb(255 255 255 / .1); } }   /* A touch screen keeps :hover on the last thing tapped */
+.tc-padpage .tc-pad-app:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.tc-padpage .tc-pad-tip { background: #f2f2f2; color: #000; }   /* the page is true black (above); marks only, the name a tip */
+.tc-padpage-none { font: 17px/1.5 var(--sans); color: #c8c8c8; text-align: center; }
+.tc-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--brand-bg, #112658); color: var(--on-brand, var(--on-ink));
+           padding-bottom: var(--sab); font: 13px/20px var(--sans); --wave-h: var(--edge-h, 14px); }
+/* Where the page meets the footer: the navy rises in a gentle wave (the tornado's swirl, laid flat) with the duck
+   bill's yellow along its crest, and the page fades into the ground just above it, so content never meets the footer
+   at a hard edge. The wave tile is 120px and joins seamlessly (same height and slope at both ends). Neither layer
+   takes clicks. The theme says which edge (lib/theme.ts edge): --wave, --edge-h and --edge-fade are its; a straight
+   line is 2px of one colour, and "none" is no wave, no line and no fade (both heights 0). */
+.tc-foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--wave-h); pointer-events: none;
+                  background: var(--wave, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 8C20 2 40 2 60 8S100 14 120 8V14H0Z' fill='%23112658'/%3E%3Cpath d='M0 8C20 2 40 2 60 8S100 14 120 8' fill='none' stroke='%23F9C310' stroke-width='2'/%3E%3C/svg%3E")) repeat-x left bottom / 120px var(--wave-h); }
+.tc-foot::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% + var(--wave-h) - 4px); height: var(--edge-fade, 36px);
+                   pointer-events: none; background: linear-gradient(to bottom, transparent, var(--ground)); }
+.tc-foot .tc-bar { min-height: var(--foot-h); justify-content: space-between; flex-wrap: nowrap; }
+/* The telemetry box (components/Telemetry): on the footer's top edge, over the wave, in the footer's own colours, while
+   debug or dev mode is on and on Experimental pages. For development: the build block's small type, and it takes no
+   presses, so what is under it still does */
+.tc-foot .tc-tele { position: absolute; left: 0; right: 0; bottom: 100%; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px;
+                    padding: 3px 12px 2px; background: var(--brand-bg, #112658); color: var(--on-brand, var(--on-ink)); border-top: 1px solid var(--on-brand-mute, var(--on-ink-mute));
+                    font: 11px/16px var(--sans); font-variant-numeric: tabular-nums; pointer-events: none; }
+.tc-foot .tc-tele .why { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+/* The boot drawer: a small tab on the footer's top edge, at the left, and the drawer it opens over the footer, both
+   in the footer's own colours. The tab is a whole target (44 by 44); the drawer scrolls inside itself and never takes
+   more than six tenths of the screen. On a page with no footer (.boot-alone) both sit on the bottom edge. */
+.boot-tab { position: fixed; left: calc(10px + var(--sal, 0px)); bottom: calc(var(--foot-h, 46px) + var(--sab, 0px)); z-index: 21; min-width: 56px; min-height: 44px; padding: 0 14px;
+            border: 1px solid var(--on-brand-mute, var(--on-ink-mute)); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--brand-bg, #112658); color: var(--on-brand, var(--on-ink));
+            font: 700 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.boot-tab:focus-visible { outline: 3px solid var(--on-brand, var(--on-ink)); outline-offset: -5px; }
+.boot-tab[aria-expanded="true"] { bottom: calc(var(--foot-h, 46px) + var(--sab, 0px) + min(60vh, 460px)); }
+.boot-drawer { position: fixed; left: 0; right: 0; bottom: calc(var(--foot-h, 46px) + var(--sab, 0px)); z-index: 21; box-sizing: border-box; height: min(60vh, 460px); overflow: auto;
+               padding: 10px calc(14px + var(--sar, 0px)) 14px calc(14px + var(--sal, 0px)); background: var(--brand-bg, #112658); color: var(--on-brand, var(--on-ink));
+               border-top: 1px solid var(--on-brand-mute, var(--on-ink-mute)); font: 15px/1.45 var(--sans); }
+.boot-alone .boot-tab { bottom: var(--sab, 0px); }
+.boot-alone .boot-tab[aria-expanded="true"] { bottom: calc(var(--sab, 0px) + min(60vh, 460px)); }
+.boot-alone .boot-drawer { bottom: var(--sab, 0px); }
+.boot-drawer .boot-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.boot-drawer h2 { margin: 0; font: 700 18px/1.3 var(--sans); color: inherit; }
+.boot-drawer .note { margin: 2px 0 10px; color: var(--on-brand-mute, var(--on-ink-mute)); font-size: 14px; }
+.boot-drawer .boot-cmds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.boot-drawer .btn.quiet { color: var(--on-brand, var(--on-ink)); border: 1px solid var(--on-brand-mute, var(--on-ink-mute)); background: none; }
+.boot-drawer .btn.quiet[aria-pressed="true"] { background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 1.5px var(--on-brand, var(--on-ink)); }
+.boot-drawer .btn.quiet:focus-visible { outline: 3px solid var(--on-brand, var(--on-ink)); outline-offset: 2px; background: rgb(255 255 255 / .12); }
+@media (hover: hover) { .boot-drawer .btn.quiet:hover, .boot-tab:hover { background: rgb(255 255 255 / .08); } }
+.boot-drawer .boot-out { margin: 0; padding: 10px 12px; min-height: 96px; border: 1px solid var(--on-brand-mute, var(--on-ink-mute)); border-radius: 4px; background: rgb(0 0 0 / .18); color: inherit;
+                         font: 14px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.boot-drawer .boot-out:focus-visible { outline: 3px solid var(--on-brand, var(--on-ink)); outline-offset: 2px; }
+/* With the bio mark, three columns, the mark in the middle one, centred on the bar */
+.tc-foot .tc-bar:has(> .bio) { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.tc-foot .tc-bar > .who { justify-self: start; }
+.tc-foot .tc-bar > .build { justify-self: end; }
+.tc-foot a.bio { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 4px; border-radius: 4px; }
+.tc-foot a.bio:focus-visible { text-decoration: none; }
+@media (hover: hover) { .tc-foot a.bio:hover { text-decoration: none; } }
+@media (hover: hover) { .tc-foot a.bio:hover { background: rgb(255 255 255 / .08); } }
+/* one line on any screen: a long handle is cut short, the version never wraps */
+.tc-foot .who { min-width: 0; overflow: hidden; white-space: nowrap; }
+.tc-foot .who a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Sign in, and the name of who is signed in, are whole targets: 44 by 44 or more inside the footer's 46 (Sign in was 36 by 20) */
+.tc-foot .who a { min-width: 44px; min-height: 44px; justify-content: center; }
+.tc-foot .build { flex: none; white-space: nowrap; }
+.tc-foot a { color: var(--on-brand, var(--on-ink)); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.tc-foot a:not(.bio) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }   /* A link is always underlined */
+.tc-foot a:focus-visible { text-decoration: underline; }
+@media (hover: hover) { .tc-foot a:hover { text-decoration: underline; } }   /* A touch screen keeps :hover on the last thing tapped */
+.tc-foot img { display: inline-block; border-radius: 50%; }
+/* Both sides one size and one line height, so the handle and the build line share a baseline. */
+.tc-foot .who, .tc-foot .build { display: inline-flex; align-items: center; min-height: 22px; }
+.tc-foot .build { color: var(--on-brand-mute, var(--on-ink-mute)); font-variant-numeric: tabular-nums; }
+/* the versions and the time since the build: 11px where the rest of the footer is 13. On a phone the versions sit
+   over the time, two short lines at the right, so the block fits beside the bio mark; from 700px there is room for
+   one line. */
+.tc-foot .build { font-size: 11px; line-height: 14px; display: inline-grid; justify-items: end; align-content: center; }
+.tc-foot .build .dot { display: none; }
+@media (min-width: 700px) { .tc-foot .build { display: inline-flex; line-height: 20px; } .tc-foot .build .dot { display: inline; white-space: pre; } }
+.tc-head a:focus-visible, .tc-head button:focus-visible, .tc-foot a:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+/* the app's slots (AppConfig.frame): a thing in hand beside the brand, a count on the Menu */
+.tc-head .after { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 15px/1.3 var(--sans); color: var(--ink); }
+.tc-head .after a { color: inherit; }
+.menu-btn .badge { position: absolute; top: -8px; right: -8px; display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--c1); color: var(--sheet);
+                   font: 700 13px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.menu-btn[aria-expanded="true"] .badge { background: var(--menu-ink, var(--sheet)); color: var(--menu-bg, var(--c1)); }
+@media (hover: hover) { .menu-btn:hover .badge { background: var(--menu-ink, var(--sheet)); color: var(--menu-bg, var(--c1)); } }   /* A touch screen keeps :hover on the last thing tapped */
+@media (max-width: 560px) { .tc-head .after { display: none; } }
+/* frame.header.look: text size and Light, Device, Dark beside the Menu button, at a desk's width (the Menu carries them on a phone) */
+.tc-head .look { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+.tc-head .look + .head-btns { margin-left: 0; }
+.tc-head .look > span { display: inline-flex; border: 1.5px solid var(--line); border-radius: 6px; overflow: hidden; }
+.tc-head .look button { min-width: 44px; width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 700 16px/1 var(--sans); cursor: pointer; }
+.tc-head .look .look-size button { font-weight: 700; line-height: 1; }
+.tc-head .look button + button { border-left: 1.5px solid var(--line); }
+@media (hover: hover) { .tc-head .look button:hover:not(:disabled) { background: var(--tint); } }   /* A touch screen keeps :hover on the last thing tapped */
+.tc-head .look button:disabled { opacity: .4; cursor: default; }
+.tc-head .look button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.tc-head .look button:focus-visible { outline: 3px solid var(--c3); outline-offset: -3px; }
+@media (max-width: 719px) { .tc-head .look { display: none; } .tc-head .look + .head-btns { margin-left: auto; } }
+/* a quiet frame (frame.pages: "quiet"): there, faded, until it is hovered, focused or the pointer comes to the edge */
+/* What is on the bar fades, never the bar: its paper stays, so the page does not smear through a sticky header; and a
+   screen with no hover to bring it back does not fade at all */
+.tc-head.is-quiet > .tc-bar, .tc-foot.is-quiet > .tc-bar { opacity: .35; transition: opacity .25s; }
+.tc-head.is-quiet:focus-within > .tc-bar, .tc-foot.is-quiet:focus-within > .tc-bar { opacity: 1; }
+@media (hover: hover) { .tc-head.is-quiet:hover > .tc-bar, .tc-foot.is-quiet:hover > .tc-bar { opacity: 1; } }
+@media (hover: none) { .tc-head.is-quiet > .tc-bar, .tc-foot.is-quiet > .tc-bar { opacity: 1; } }
+/* a still footer (frame.pages: "still"): at the page's end, in the flow, not fixed to the screen; its edge still
+   drawn above it, without the fade a fixed one lays over the page going under it. base.css gives main its room back
+   and keeps a short page's footer at the bottom of the view */
+.tc-foot.is-still { position: relative; z-index: auto; }
+.tc-foot.is-still::before { display: none; }
+
+/* -- the busy portal (components/BusyPortal): the previous view held, blurred and inert, while the next one loads;
+   the weave, and BusyLine (a part of a page loading). From zoo.css, so an app needs no zoo for them. -- */
+.busy-wrap { position: relative; }
+.busy-content { transition: filter .2s, opacity .2s; }
+.busy-held > .busy-content { filter: blur(2px) grayscale(.3); opacity: .5; }
+/* The cover: the content pane between the header (z 20) and the footer and its wave, above the page
+   (z 15), so it takes every click and tap while the header and footer stay usable. It frosts what is
+   under it and centres the card. .local is the failed state's cover: over the held view only. */
+.busy-cover { position: fixed; left: 0; right: 0; top: calc(var(--sat, 0px) + var(--nav-h) + 3px);
+              bottom: calc(var(--sab, 0px) + var(--foot-h) + 14px); z-index: 15; display: flex; align-items: center;
+              justify-content: center; padding: 16px; cursor: progress;
+              background: color-mix(in srgb, var(--ground) 40%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.busy-cover.local { position: absolute; inset: 0; z-index: 5; align-items: flex-start; padding-top: 72px; cursor: default; }
+.busy-face { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; max-width: min(460px, 100%);
+             background: var(--sheet); color: var(--ink); border: 2px solid var(--brand); border-radius: 8px; padding: 26px 34px;
+             font: 600 20px/1.35 var(--sans); box-shadow: 0 12px 32px rgb(22 32 43 / .22); }
+.busy-face.failed { border-color: var(--alert); font-size: 18px; max-width: min(560px, 100%); }
+.err-details { margin: 0 0 12px; font: 15px var(--sans); color: var(--mute); }
+.err-details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.weave { display: grid; grid-template-columns: repeat(3, 18px); gap: 6px; flex: none; }
+.weave i { width: 18px; height: 18px; border-radius: 3px; background: var(--brand); opacity: .2; animation: weave 1.1s ease-in-out infinite; }
+/* the diagonal: a cell's delay is its row plus its column */
+.weave i:nth-child(1) { animation-delay: 0s; }
+.weave i:nth-child(2), .weave i:nth-child(4) { animation-delay: .1s; }
+.weave i:nth-child(3), .weave i:nth-child(5), .weave i:nth-child(7) { animation-delay: .2s; }
+.weave i:nth-child(6), .weave i:nth-child(8) { animation-delay: .3s; }
+.weave i:nth-child(9) { animation-delay: .4s; }
+@keyframes weave { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .weave i { animation: none; opacity: 1; }
+  .busy-content { transition: none; }
+}
+.busy-line { display: flex; align-items: center; gap: 10px; min-height: 1.5em; }
+/* a feed's line (components/FeedLine): each part lies over the longest things it may say, which are there and not
+   seen, so the list below keeps its place whatever the line says */
+.feed-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; }
+.feed-bar > p { flex-basis: 100%; margin: 0; }
+.feed-room { display: grid; align-items: center; min-width: 0; }
+.feed-room > * { grid-area: 1 / 1; margin: 0; min-width: 0; justify-self: start; }
+.feed-ghost { visibility: hidden; pointer-events: none; }
+.feed-top { position: absolute; width: 1px; height: 1px; pointer-events: none; }
+.weave.small { grid-template-columns: repeat(3, 6px); gap: 2px; }
+.weave.small i { width: 6px; height: 6px; border-radius: 1.5px; }
+/* lib/hold: while the Menu or a busy cover is up the document does not scroll (lib/hold keeps a classic scrollbar's
+   room, so nothing shifts); lib/io's cover is the busy portal's, its count of further calls quiet under the label */
+html.tc-held { overflow: hidden; }
+html.tc-held body { overscroll-behavior: none; }
+.io-more { display: block; font: 500 15px var(--sans); color: var(--mute); }
+/* a call's hint (lib/io hint): what the reader should know about the wait, quieter, under what is being read */
+.io-hint { display: block; max-width: 30em; font: 500 16px/1.4 var(--sans); color: var(--mute); }
+/* an upload's progress (lib/io ioUpload, busy().progress): a bar in the brand colour and the percentage */
+.io-progress { display: flex; align-items: center; gap: 10px; width: 100%; font: 600 15px var(--sans); color: var(--mute); font-variant-numeric: tabular-nums; }
+.io-progress progress { flex: 1; height: 10px; appearance: none; border: 0; border-radius: 5px; background: var(--line); overflow: hidden; }
+.io-progress progress::-webkit-progress-bar { background: var(--line); }
+.io-progress progress::-webkit-progress-value { background: var(--brand); }
+.io-progress progress::-moz-progress-bar { background: var(--brand); }
+
+/* pull down to refresh (components/PullToRefresh): a ring under the header that fills with the pull, and says what
+   letting go will do; it spins while the page refreshes. Theme colours only. */
+.ptr { position: fixed; left: 50%; top: calc(var(--sat, 0px) + var(--nav-h, 60px)); z-index: 40; display: flex; align-items: center; gap: 8px;
+       box-sizing: border-box; width: max-content; max-width: calc(100vw - 24px); padding: 6px 14px 6px 8px; border-radius: 8px; background: var(--sheet); color: var(--ink); border: 1px solid var(--line);
+       box-shadow: 0 2px 8px rgb(0 0 0 / .18); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.ptr.on { opacity: 1; }
+.ptr-track { fill: none; stroke: var(--line); stroke-width: 3; }
+.ptr-fill { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.ptr.busy svg { animation: ptr-spin .9s linear infinite; }
+.ptr svg { flex: none; width: 36px; height: 36px; }
+.ptr-said { min-width: 0; font: 600 14px/1.3 var(--sans); overflow-wrap: anywhere; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ptr.busy svg { animation: none; } .ptr { transition: none; } }
+
+/* TV mode (lib/tv.ts): every app's pages projected for a television. The remote moves focus, so focus is the pointer:
+   one ring, large enough to find from a couch, on whatever has it, over every component's own (hence !important: this
+   layer's important rules win over an app's own styles). No mouse pointer, no scrollbar, no text selection, nothing
+   that only a hover shows; a step of the remote scrolls smoothly; [data-tv-hide] is off the page. */
+html[data-tv] { cursor: none; scroll-behavior: smooth; scrollbar-width: none; }
+html[data-tv] ::-webkit-scrollbar { display: none; }
+html[data-tv] body { -webkit-user-select: none; user-select: none; }
+html[data-tv] [data-tv-hide] { display: none !important; }
+html[data-tv] :focus-visible { outline: 5px solid var(--c3) !important; outline-offset: 4px !important; box-shadow: 0 0 0 11px color-mix(in srgb, var(--c3) 30%, transparent) !important; border-radius: 6px; position: relative; z-index: 1; }
+/* a row or a link in running text is tinted under the ring; a button keeps its own ground, so its words keep their contrast */
+html[data-tv] a:not(.btn):not(.card):focus-visible, html[data-tv] summary:focus-visible { background: var(--tint); }
+html[data-tv] input[type="range"]:focus-visible { box-shadow: none !important; }
+@media (prefers-reduced-motion: reduce) { html[data-tv] { scroll-behavior: auto; } }
+
+/* The glossary helper (docs/glossary.md). A term in a page's text is one of the browser's own highlights, not an
+   element: a dotted line under it in the text's own colour, so turning the helper on moves nothing. The term whose
+   definition is open is marked as a <mark> is (the system's own two colours, which read in every theme). */
+::highlight(kit-glossary) { text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+::highlight(kit-glossary-now) { background-color: Mark; color: MarkText; }
+[data-glossary-over] { cursor: pointer; }
+/* its button, with the count of the page's terms beside it: the count keeps its place when it is not shown */
+.gl { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.gl-aa { font: 600 16px/1 var(--sans); text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.gl-n { min-width: 44px; padding-inline: 8px; font: 500 14px/1 var(--mono); font-variant-numeric: tabular-nums; }
+/* a definition's box and the list of the page's terms: over the page, under what opened them */
+.gl-pop, .gl-list.floats { position: absolute; z-index: 45; box-sizing: border-box; background: var(--sheet); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / .22); }
+.gl-pop { padding: 12px 52px 12px 14px; font: 16px/1.45 var(--sans); }
+.gl-pop:focus { outline: none; }
+.gl-pop:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+.gl-term { margin: 0 0 4px; font: 600 17px/1.3 var(--sans); }
+.gl-def { margin: 0; overflow-wrap: anywhere; }
+.gl-def > :first-child { margin-top: 0; }
+.gl-def > :last-child { margin-bottom: 0; }
+.gl-more { margin: 8px 0 0; }
+.gl-more a { display: inline-flex; align-items: center; min-height: 44px; }
+.gl-close { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
+.gl-close svg { width: 14px; height: 14px; }
+.gl-close:focus-visible { outline: 3px solid var(--c3); outline-offset: -3px; }
+.gl-list.floats { width: min(320px, calc(100vw - 16px)); max-height: min(60vh, 420px); overflow: auto; padding: 8px; }
+.gl-list-title { margin: 4px 6px 6px; font: 600 15px/1.3 var(--sans); }
+.gl-list ul { list-style: none; margin: 0; padding: 0; }
+.gl-list li button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: 16px/1.3 var(--sans); text-align: left; cursor: pointer; }
+.gl-list li button:focus-visible { outline: 3px solid var(--c3); outline-offset: -3px; }
+@media (hover: hover) { .gl-list li button:hover, .gl-close:hover { background: var(--tint); } }
+.gl-list .n { font: 500 14px/1 var(--mono); color: var(--mute); }
+
+/* A header that keeps its size (frame.header.steady). The text size is the page's zoom, so the header grows with it
+   unless it is set against it: here it is, by the --zoom the theme writes on the root. Its side margins undo the
+   page's padding, which is zoomed, so they are too. What the page hangs under the header (--nav-h, on the root: the
+   pull-to-refresh mark, a toast, a rail that sticks) is then the header's height in the page's own zoomed px. An app
+   that does not ask for it has none of this. */
+.tc-head.is-steady { zoom: calc(1 / var(--zoom, 1)); margin-inline: calc(-18px * var(--zoom, 1)); }
+html[data-steady-head] { --nav-h: calc(60px / var(--zoom, 1)); }

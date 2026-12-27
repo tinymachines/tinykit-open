@@ -1,0 +1,65 @@
+{
+  "name": "@tinymachines/kit",
+  "version": "0.3.339",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "A small kit for static web apps: pages written as data, themes, install and offline, and a check in a real browser.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./app": "./src/app.ts",
+    "./services": "./src/services.js",
+    "./sw": "./src/sw/worker.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./components/*": "./src/components/*.tsx",
+    "./pages/*": "./src/pages/*.tsx",
+    "./hooks/useHaptic": "./src/hooks/useHaptic.tsx",
+    "./hooks/*.ts": "./src/hooks/*.ts",
+    "./hooks/*.tsx": "./src/hooks/*.tsx",
+    "./hooks/*": "./src/hooks/*.ts",
+    "./stores/*": "./src/stores/*.ts",
+    "./types/*": "./src/types/*.ts",
+    "./registry": "./src/registry/index.ts",
+    "./widgets/*": "./src/widgets/*",
+    "./styles/*": "./src/styles/*",
+    "./fonts/*": "./src/fonts/*",
+    "./data/*": "./src/data/*",
+    "./doorplace": "./vite/doorplace.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "vite",
+    "starter",
+    "example",
+    "scripts",
+    "docs",
+    "skills",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "example/node_modules/.bin/tsc -p tsconfig.json",
+    "lint": "example/node_modules/.bin/eslint . --max-warnings 0",
+    "check": "scripts/check.sh"
+  },
+  "peerDependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.0",
+    "maplibre-gl": "^6.4.0"
+  },
+  "dependencies": {
+    "marked": "18.1.3",
+    "temml": "0.14.0"
+  },
+  "bin": {
+    "kit": "./bin/kit.ts"
+  },
+  "peerDependenciesMeta": {
+    "maplibre-gl": {
+      "optional": true
+    }
+  }
+}

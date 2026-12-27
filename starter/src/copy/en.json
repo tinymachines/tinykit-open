@@ -1,0 +1,8 @@
+{
+  "notHere": {
+    "title": "Not here",
+    "before": "There is no page at ",
+    "after": ". Here: {line}",
+    "home": "Home"
+  }
+}

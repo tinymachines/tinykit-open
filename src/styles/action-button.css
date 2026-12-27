@@ -1,0 +1,68 @@
+/* The action button (a new kit style): a small square button that carries an icon and no words, for a row of
+   shortcuts. A painted square (40px) in a box that takes the touch (44px, the kit's promise), the square in the
+   middle of the box, or at its foot when docked on a line.
+
+   Its colours are the theme's: lib/theme works them out for every theme (actionColors: the footer's ground and text,
+   a rim between the two, and an accent that shows 3:1 on the ground) and writes them as --action-ground, --action-ink,
+   --action-rim and --action-accent, held in the theme checks. Every token is read here with a fallback and never set
+   on the button itself, so any of them can be set on the button or on anything round it:
+
+     --action-size     the side of the square that is painted (40px)
+     --action-target   the side of the box that takes a touch (44px; never set it less). The box is the larger of
+                       the two, so a square painted smaller than 44px is still a 44px target
+     --action-radius   its corners (10px)
+     --action-rim-w    the rim's width (2px)
+     --action-ground   the face (the theme's: the footer's ground)
+     --action-ink      the icon (the theme's: the footer's text)
+     --action-rim      the rim: one layer of background, so a picture or a gradient may be given as well as a colour
+     --action-accent   the icon under a pointer, on the page it leads to, or pressed in; and the focus ring
+     --action-gap      between two boxes of a row (.action-btns: 6px)
+
+   The markup: <a class="action-btn" href aria-label title> or <button type="button" class="action-btn" aria-label
+   title>, holding one <svg> drawn in currentColor (lib/icons: home, share, search, music, tower, and the rest of the
+   set). The words are the aria-label and the title: an icon alone says nothing to a screen reader.
+   aria-current="page" on a link, or aria-pressed="true" on a button, marks it with the accent and a bar under the
+   icon, so the mark never rests on colour alone. .is-docked stands it on a line below it: square at the foot, and no
+   rim there. Every :hover is under @media (hover: hover). The Buttons page shows each state in every theme. */
+.action-btns { display: inline-flex; align-items: flex-end; gap: var(--action-gap, 6px); }
+.action-btn { --ab-size: var(--action-size, 40px); --ab-box: max(var(--action-target, 44px), var(--ab-size)); --ab-rim-w: var(--action-rim-w, 2px);
+              --ab-ground: var(--action-ground, var(--brand-bg, #112658)); --ab-ink: var(--action-ink, var(--on-brand, var(--on-ink, #fff)));
+              --ab-rim: var(--action-rim, var(--on-brand-mute, var(--on-ink-mute, #9aa3b5)));
+              --ab-accent: var(--action-accent, var(--c3, #f9c310));
+              position: relative; isolation: isolate; box-sizing: border-box; display: inline-grid; place-items: center; flex: none;
+              width: var(--ab-box); height: var(--ab-box); margin: 0; padding: 0; border: 0;
+              background: none; color: var(--ab-ink); text-decoration: none;
+              cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+              transition: transform .15s ease-out, color .15s; }
+/* the square, in the middle of the box: the rim is its border's ground and the face lies inside it */
+.action-btn::before { content: ""; position: absolute; z-index: -1; box-sizing: border-box; left: 50%; top: 50%; width: var(--ab-size); height: var(--ab-size);
+                      margin: calc(var(--ab-size) / -2) 0 0 calc(var(--ab-size) / -2);
+                      border: var(--ab-rim-w) solid transparent; border-radius: var(--action-radius, 10px);
+                      background: linear-gradient(var(--ab-ground), var(--ab-ground)) padding-box, var(--ab-rim) border-box; }
+.action-btn svg { display: block; width: 22px; height: 22px; transition: transform .15s ease-out; }
+/* where it leads is where the reader is, or it is pressed in: a bar under the icon */
+.action-btn::after { content: ""; position: absolute; left: 50%; bottom: calc((var(--ab-box) - var(--ab-size)) / 2 + var(--ab-rim-w) + 3px); width: 14px; height: 2.5px; margin-left: -7px; border-radius: 2px;
+                     background: var(--ab-accent); opacity: 0; transition: opacity .15s; }
+.action-btn[aria-current="page"], .action-btn[aria-pressed="true"] { color: var(--ab-accent); }
+.action-btn[aria-current="page"]::after, .action-btn[aria-pressed="true"]::after { opacity: 1; }
+.action-btn[aria-current="page"] svg, .action-btn[aria-pressed="true"] svg { transform: translateY(-2px); }
+.action-btn:active { transform: translateY(1px) scale(.95); }
+.action-btn:focus-visible { outline: 3px solid var(--ab-accent); outline-offset: 2px; text-decoration: none; }
+.action-btn:disabled, .action-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+@media (hover: hover) {
+  .action-btn:hover { color: var(--ab-accent); text-decoration: none; }
+  .action-btn:hover svg { transform: translateY(-1px) scale(1.08); }
+  .action-btn[aria-current="page"]:hover svg, .action-btn[aria-pressed="true"]:hover svg { transform: translateY(-2px) scale(1.08); }
+}
+/* standing on a line: the square at the box's foot, its own foot square and open, so it reads as a rise in the line;
+   the icon and the bar go down with it (the box's padding is what the box has over the square) */
+.action-btn.is-docked { padding-top: calc(var(--ab-box) - var(--ab-size)); transform-origin: 50% 100%; }
+.action-btn.is-docked::before { top: auto; bottom: 0; margin-top: 0; border-bottom-width: 0; border-radius: var(--action-radius, 10px) var(--action-radius, 10px) 0 0; }
+.action-btn.is-docked::after { bottom: calc(var(--ab-rim-w) + 3px); }
+.action-btn.is-docked:active { transform: scale(.95); }
+/* a browser that mixes colours: the face lit from above (the rim is the theme's, already a shade between the two) */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .action-btn::before { background: linear-gradient(to bottom, color-mix(in srgb, var(--ab-ink) 16%, var(--ab-ground)), var(--ab-ground) 62%) padding-box, var(--ab-rim) border-box;
+                        box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ab-ink) 26%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .action-btn, .action-btn svg, .action-btn::after { transition: none; } }

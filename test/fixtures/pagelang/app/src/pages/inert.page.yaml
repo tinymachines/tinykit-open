@@ -1,0 +1,39 @@
+# What must render inert: values from data that try to be HTML, a script, a link that runs, and words of the page file
+# itself that look like code. Nothing here may run, and none of it is a fault: it is text.
+page:
+  path: /inert/:who
+  title: "Inert: {{not a value}}, for {$param.who}"
+  description: "A page whose words look like code: () => alert(1), <b>bold</b>, ${{`template`}}."
+data:
+  rows: { static: things, export: ROWS }
+  note: { static: things, export: NOTE }
+  third: { static: things, export: NOTE, pointer: /nested/deep/2 }
+state:
+  q: { type: text }
+layout:
+  - prose: |
+      <script>window.__ran = "prose"</script>
+      <img src=x onerror="window.__ran = 'prose-img'"> raw HTML in prose, and a [link](javascript:window.__ran='prose-link').
+
+      From data: {$data.note.text}
+  - widget: Markdown
+    md: $data.note.text
+  - widget: Stat
+    k: "function () {{ window.__ran = 'k' }}"
+    v: "{$param.who}"
+    note: "{$data.rows.1.url|link:a link from data}"
+  - each: $data.rows
+    key: id
+    do:
+      - row:
+          - { widget: Tag, text: "{$item.name}" }
+          - { widget: SourceChip, source: "{$item.name}", href: $item.url }
+          - { widget: Stat, k: Link, v: "{$item.url|link}" }
+      - prose: "Row **{$item.name}** at {$item.url}"
+  - widget: Table
+    rows: $data.rows
+    key: id
+    cols:
+      - { head: Name, field: name }
+      - { head: Where, field: name, key: where, link: "/things/{$item.url}" }
+      - { head: "{{third}} is {$data.third}", field: status, tag: { live: teal }, words: { live: "<i>Live</i>" } }

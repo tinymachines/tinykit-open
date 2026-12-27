@@ -1,0 +1,99 @@
+{
+  "notHere": {
+    "title": "No está aquí",
+    "before": "No hay ninguna página en ",
+    "after": ". Aquí hay: {line}",
+    "home": "Inicio"
+  },
+  "app": {
+    "tagline": "lo que hace esta app, en una línea",
+    "notHere": "lo que hay aquí, en pocas palabras.",
+    "pages": {
+      "/": {
+        "title": "example",
+        "kicker": "inicio",
+        "description": "Qué es y qué hace esta app, en una o dos frases: es lo que muestran un resultado de búsqueda y un enlace compartido."
+      },
+      "/theme": {
+        "title": "Temas",
+        "kicker": "tema",
+        "description": "Elige, crea y comparte un tema, ajusta el tamaño del texto y la fuente. Cada tema se revisa por contraste antes de poder guardarlo."
+      },
+      "/sensors": {
+        "title": "Sensores",
+        "kicker": "sensores",
+        "description": "Todo lo que tu teléfono puede detectar y una página web puede leer, en vivo. Nada se graba ni se envía."
+      },
+      "/scan": {
+        "title": "Escanear un código",
+        "kicker": "escanear",
+        "description": "Lee un código QR con la cámara o desde una foto, en el teléfono, y mira lo que contiene antes de que se abra nada."
+      },
+      "/app": {
+        "title": "Esta app",
+        "kicker": "app",
+        "description": "Instala example en tu teléfono o computadora. Funciona sin conexión."
+      },
+      "/files": {
+        "title": "Tus archivos",
+        "kicker": "archivos",
+        "description": "Tus archivos, guardados en este dispositivo."
+      },
+      "/share": {
+        "title": "Compartido con example",
+        "kicker": "compartir",
+        "description": "Lo que has compartido aquí desde otras apps. Llega a Tus archivos."
+      }
+    },
+    "doors": {
+      "here": {
+        "title": "Aquí",
+        "hint": "Lo que tiene esta app.",
+        "pages": {
+          "/": {
+            "title": "Inicio",
+            "hint": "La página principal."
+          }
+        }
+      },
+      "you": {
+        "title": "Tú",
+        "hint": "Tus archivos, cómo se ve la app, este dispositivo.",
+        "pages": {
+          "/files": {
+            "title": "Tus archivos",
+            "hint": "Guardados en este dispositivo."
+          },
+          "/theme": {
+            "title": "Temas",
+            "hint": "Colores, tamaño del texto, la fuente de lectura."
+          },
+          "/sensors": {
+            "title": "Sensores",
+            "hint": "Todo lo que el teléfono puede detectar y una página puede leer."
+          },
+          "/scan": {
+            "title": "Escanear un código",
+            "hint": "Un código QR, con la cámara o desde una foto."
+          },
+          "/share": {
+            "title": "Compartido con example",
+            "hint": "Lo que otras apps mandaron aquí."
+          },
+          "/app": {
+            "title": "Esta app",
+            "hint": "Instálala y funciona sin conexión."
+          }
+        }
+      }
+    }
+  },
+  "pg": {
+    "home": {
+      "c02c6b75": "Este archivo es la página: datos y nada más. La app ya se instala, funciona sin conexión y acepta un tema.",
+      "0e589fb1": "Qué cambiar, y dónde está",
+      "34ca8a45": "Hazla tuya",
+      "094a488b": "Mira los [temas](/theme), o [instala esta app](/app)."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+page:
+  path: /things/:id
+  title: "Thing {$param.id}"
+  description: "What the thing {$param.id} is, in a page whose path has a parameter."
+layout:
+  - prose: "The thing is **{$param.id}**."

@@ -1,0 +1,40 @@
+# A table with no page state, under a filter (QA-4: opened on two rows of the filter and then cleared, it showed 2 of
+# 10 with no button), lists with rows that are not rows, a URL filled into prose, and addresses that only look local.
+page:
+  path: /plain
+  title: A plain table
+  description: Ten places, a filter, and no paging.
+data:
+  places: { static: things, export: PLACES }
+  odd: { static: things, export: ODD }
+  about: { static: things, export: ABOUT }
+state:
+  q: { type: text }
+  picked: { type: set, in: local }
+layout:
+  - widget: Filter
+    label: Find
+    value: $state.q
+    on: { change: { set: { q: $event } } }
+  - widget: Table
+    rows: { each: $data.places, where: $item.name contains $state.q }
+    key: id
+    cols:
+      - { head: Place, field: name }
+  - widget: Pills
+    label: Rows that are not rows
+    items: $data.odd
+    picked: $state.picked
+    on:
+      toggle: { set: { picked: { toggle: $event } } }
+      clear: { set: { picked: [] } }
+  - widget: HBars
+    label: Bars from the same
+    rows: $data.odd
+  - prose: "The source is {$data.about.url}, written as it is. Write {{0}} to show {$data.about.name}."
+  - widget: Markdown
+    md: $data.about.pictures
+  - widget: Hero
+    mark: $data.about.mark
+    children:
+      - prose: A hero whose mark is an address from data.

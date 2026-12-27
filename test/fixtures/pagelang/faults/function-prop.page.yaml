@@ -1,0 +1,15 @@
+page:
+  path: /f
+  title: A fixture
+  description: One fault, on a line the test names.
+data:
+  rows: { static: things, export: ROWS }
+state:
+  q: { type: text }
+  picked: { type: set }
+layout:
+  - widget: Pills
+    label: Kinds
+    items: $data.rows
+    picked: $state.picked
+    onToggle: "(id) => alert(id)"

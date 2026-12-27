@@ -1,0 +1,361 @@
+/* Controls that pages outside the app use too: the button, and the share button built on it. It relies only on
+   kiosk.css's tokens. */
+/* the action button: a style of its own, brought in here so every app that imports this has it */
+@import "./action-button.css";
+/* Links, and everything else that can be pressed. One look from the theme, so a reader can tell by sight:
+   - a link in text (a bare <a>, no class) is the theme's link colour (--link: the brand unless a theme names its own,
+     checked 4.5:1 on panels and on the page), always underlined, the underline thicker under a pointer;
+   - on a dark surface (an ink panel, the footer) it is the surface's own text, underlined;
+   - a link that leaves the site carries a small arrow;
+   - a part that is a link but not a button or a line of text (a card, a row) carries a chevron at its far edge and
+       tints under a pointer: the class .go, which the kit's own cards and rows take. An <a> with a class is a part
+       and styles itself (.btn, .card, a tile). All :where, so any rule of an app's wins. A link alone on its line
+       (a.standalone) is still a link in every other way, so it keeps this look. */
+a:where(:not([class]), .standalone) { color: var(--link, var(--brand, currentColor)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:where(:not([class]), .standalone):focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; border-radius: 2px; }
+@media (hover: hover) { a:where(:not([class]), .standalone):hover { text-decoration-thickness: 2px; } }
+:where(.ink, .tc-foot, .on-ink) a:where(:not([class]), .standalone) { color: inherit; }
+a:where(:not([class]), .standalone)[href^="http"]:not([data-outside])::after { content: "\2197\FE0E"; display: inline-block; margin-inline-start: .15em; font-size: .8em; line-height: 1; text-decoration: none; }
+a:where(:not([class]), .standalone):has(> img:only-child)::after { content: none; }
+:where(.go, a.card, .entries a) { position: relative; cursor: pointer; }
+:where(.go, a.card, .entries a)::after { content: "\203A"; position: absolute; inset-inline-end: 12px; top: 50%; transform: translateY(-54%); font: 600 24px/1 var(--sans);
+  color: var(--mute); pointer-events: none; }
+:where(.go, a.card) { padding-inline-end: 36px; }
+.entries a { padding-inline-end: 34px; }
+.go { text-decoration: none; color: inherit; }
+.go:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+@media (hover: hover) { :where(.go, a.card):hover { background: var(--tint); } :where(.go, a.card, .entries a):hover::after { color: var(--ink); } }
+/* Steady readings (with lib/steady.ts): a live number in a slot as wide as its longest form, so a change of digits
+   cannot move the words after it (style="--ch: 8", in characters), and a live label on one line that ends in an
+   ellipsis instead of wrapping (give it a title with the whole text; in a grid, its column needs minmax(0, 1fr), or
+   the long text widens the column instead). */
+.n.fix { display: inline-block; min-width: calc(var(--ch, 6) * 1ch); text-align: end; font-variant-numeric: tabular-nums; }
+.one-line { display: block; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* The button (one model of states and sizes; the zoo's Buttons page shows each). Two kinds, solid for the one action
+   that matters on a view and quiet for the rest, and danger for the one that loses something. States: rest, hover (a
+   pointer only: a touch screen keeps :hover on the last thing tapped), focus-visible (a ring of its own), active (the
+   press itself: a step down), pressed (aria-pressed="true": a toggle that is on), busy (aria-busy), and disabled.
+   Every one at least 44px tall. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px;
+       vertical-align: middle; background: var(--ink); color: var(--sheet); border: 1.5px solid var(--ink); border-radius: 4px;
+       padding: 8px 16px; font: 600 16px/1.2 var(--sans); text-decoration: none; cursor: pointer;
+       touch-action: manipulation; }   /* no double-tap zoom wait on a phone */
+.btn:focus-visible { background: var(--ink2); }
+@media (hover: hover) { .btn:hover { background: var(--ink2); } }
+/* a ring of its own, so focus shows on the quiet button too (its background stays clear) */
+.btn:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+.btn.quiet { background: none; color: var(--ink); }
+.btn.quiet:focus-visible { background: var(--tint); }
+@media (hover: hover) { .btn.quiet:hover { background: var(--tint); } }
+/* the press: a step down while the finger or the button is on it */
+.btn:active:not(:disabled) { transform: translateY(1px); background: var(--ink2); }
+.btn.quiet:active:not(:disabled) { background: var(--tint); }
+.btn.danger:active:not(:disabled) { background: var(--alert); filter: brightness(.85); }
+/* a toggle that is on: solid gains an inner ring in the panel's colour, quiet fills and takes a solid edge */
+.btn[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--sheet); }
+.btn.quiet[aria-pressed="true"] { background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--ink); }
+/* danger: the one press that loses something (delete, sign out everywhere, forget) */
+.btn.danger { background: var(--alert); border-color: var(--alert); color: var(--sheet); }
+@media (hover: hover) { .btn.danger:hover { background: var(--alert); filter: brightness(.9); } }
+.btn.danger:focus-visible { background: var(--alert); }
+.btn.quiet.danger { background: none; color: var(--alert); border-color: var(--alert); }
+@media (hover: hover) { .btn.quiet.danger:hover { background: var(--tint); filter: none; } }
+/* solid (a solid version, used together with the stock outline): a fill of ink mixed into the panels' colour, ink
+   text, no edge. Between the ink button (the one action) and quiet (the outline) in weight: the everyday actions. The
+   mix, not --tint, because --tint sits almost on the panel in some themes (1.02:1 in bold-light) and a button must
+   show as a shape. lib/theme checks() holds the text to 4.5:1 on its deepest fill (28%). Danger has no pale version:
+   red text on a red mix falls under 4.5:1 in warm-paper, so solid danger is the red fill. */
+.btn.solid { --solid: color-mix(in srgb, var(--ink) 14%, var(--sheet)); background: var(--solid); color: var(--ink); border-color: transparent; }
+.btn.solid:focus-visible { background: color-mix(in srgb, var(--ink) 22%, var(--sheet)); }
+@media (hover: hover) { .btn.solid:hover { background: color-mix(in srgb, var(--ink) 22%, var(--sheet)); } }
+.btn.solid:active:not(:disabled), .btn.solid[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 28%, var(--sheet)); }
+.btn.solid[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn.solid.danger { background: var(--alert); border-color: var(--alert); color: var(--sheet); }
+@media (hover: hover) { .btn.solid.danger:hover { background: var(--alert); filter: brightness(.9); } }
+.btn.solid.danger:focus-visible, .btn.solid.danger:active:not(:disabled) { background: var(--alert); }
+/* the close button (components/CloseButton): a quiet square, 44 each way, its cross large */
+.btn.close { min-width: 44px; padding: 0 10px; font-size: 22px; line-height: 1; }
+.btn[aria-busy="true"] { opacity: .75; cursor: progress; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }   /* here, so kiosk pages have it too */
+/* a working button (components/WorkButton): the button and the line that says what came of the press */
+.work { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.work-result { font: 500 15px/1.3 var(--sans); color: var(--mute); }
+.work-result.failed { color: var(--alert); }
+
+/* the share button: copy a link to what is on screen */
+.share { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.share input { min-width: min(420px, 100%); min-height: 40px; padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 4px;
+               background: var(--sheet); color: var(--ink); font: 15px ui-monospace, Menlo, Consolas, monospace; }
+.share-ctl { align-self: flex-end; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the Share button (ShareButton.tsx): one tap copies; after, "Link copied" and More ways to share beside it */
+.share-one { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.share-one-said { font-weight: 600; }
+/* where /chrome.js puts the button on a kiosk: under the intro paragraph */
+.tc-share-row { margin: 0 0 18px; }
+
+/* the share panel (SharePanel.tsx): the browser's own modal dialog; a bottom sheet on a phone.
+   Big targets throughout (48 px), large type: a primary reader has low vision. */
+.share-panel { padding: 0; border: 2px solid var(--ink); border-radius: 10px; background: var(--sheet); color: var(--ink);
+               width: min(640px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 16px); overflow: auto; }
+.share-panel::backdrop { background: rgb(0 0 0 / .55); }
+.share-in { padding: 14px 20px 18px; font: 17px/1.4 var(--sans); }
+.share-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.share-head h2 { margin: 0; font: 700 26px/1.2 var(--sans); color: var(--ink); }
+.share-panel .btn { min-height: 48px; font-size: 17px; }
+.share-panel .share-x { min-width: 48px; padding: 0 12px; font-size: 22px; }
+.share-name { margin: 2px 0 12px; color: var(--ink2); font-weight: 600; }
+.share-card { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: contain; border: 1.5px solid var(--line); border-radius: 6px; background: var(--ground); }
+.share-main, .share-more { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.share-main .btn { flex: 1 1 auto; text-align: center; line-height: 30px; }
+/* share to World: one button and a line under it, shown when the app has a station and someone is signed in */
+.share-world { display: grid; gap: 4px; margin: 0 0 14px; padding: 12px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--ground); }
+.share-world .btn { justify-self: start; }
+.share-world-said { margin: 0; font: 15px/1.4 var(--sans); color: var(--ink2); }
+.share-panel h3 { margin: 16px 0 8px; font: 600 14px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.share-places { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.share-places .btn { display: block; width: 100%; text-align: center; line-height: 30px; }
+.share-masto { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 12px 0; }
+.share-masto label, .share-url { display: grid; gap: 4px; font: 600 15px var(--sans); color: var(--ink2); flex: 1 1 220px; }
+.share-url { margin-top: 8px; }
+.share-panel input { width: 100%; min-height: 48px; padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 4px;
+                     background: var(--sheet); color: var(--ink); font: 16px ui-monospace, Menlo, Consolas, monospace; }
+.share-qr { margin: 4px 0 8px; text-align: center; }
+.share-qr svg { width: min(340px, 100%); height: auto; border: 1.5px solid var(--line); }
+.share-qr figcaption { color: var(--mute); }
+.share-said { min-height: 1.4em; margin: 8px 0 0; font-weight: 600; color: var(--ink); }
+@media (max-width: 560px) { .share-panel { margin: auto auto 8px; } .share-in { padding: 12px 14px 16px; } }
+/* Macro groups (components/MacroGroup): a row of slots the reader assigns the app's macros to, and the set toggle.
+   Each slot 48 px and 14 px type at least; an unset slot see-through with a dashed edge; while setting, the slots
+   carry the brand's edge and a rolled label turns like a drum (a swap under reduced motion). */
+.macro-group { display: flex; gap: 8px; align-items: stretch; }
+.macro-slot { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 6px 8px; font-size: 15px; line-height: 1.2; overflow: hidden; }
+.macro-slot .macro-label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.macro-slot.unset { opacity: .55; border-style: dashed; }
+.macro-slot.on, .tc-deck .macro-slot.on { background: var(--ink); color: var(--sheet); border-color: var(--ink); }   /* A toggle macro that is on */
+/* A macro's icon before its label, in the button's ink (the SVG draws in currentColor) */
+.macro-slot.has-icon { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.macro-slot .macro-icon { flex: none; display: inline-flex; width: 22px; height: 22px; }
+.macro-slot .macro-icon svg { width: 100%; height: 100%; }
+.macro-slot.has-icon .macro-label { min-width: 0; }
+.macro-group.setting .macro-slot { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); touch-action: pan-x; }
+.macro-group.setting .macro-slot.unset { opacity: .8; }
+.macro-set { flex: 0 0 auto; min-width: 56px; }
+.macro-slot.roll-up .macro-label { animation: macro-roll-up .22s ease-out; }
+.macro-slot.roll-down .macro-label { animation: macro-roll-down .22s ease-out; }
+@keyframes macro-roll-up { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes macro-roll-down { from { transform: translateY(-70%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .macro-slot .macro-label { animation: none !important; } }
+
+/* Components/PixelView (pixels at a whole-number zoom, never smoothed) and components/Fields' number and box */
+.tc-pixels { display: block; max-width: 100%; height: auto; image-rendering: crisp-edges; image-rendering: pixelated; }
+.tc-field input[type="number"] { width: 6.5em; min-height: 44px; font: inherit; padding: 0 10px; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--line); border-radius: 4px; }
+.tc-check { cursor: pointer; min-height: 44px; }
+.tc-check input { width: 22px; height: 22px; accent-color: var(--brand); }
+
+/* The control deck, its plates and the read panel (components/ControlDeck, components/ReadPanel). A plate: one
+   frosted-panel recipe every overlay on a picture shares, one fill, hairline, radius and blur, no glow (a shadow
+   drawn in --ink is a light halo in a dark theme). The tokens are set on the plate itself, so a theme scoped to a
+   part of the page reaches it. --inset-*: the screen's safe areas with a 12 px floor, for whatever a page fixes to an
+   edge ('s insets contract: a widget keeps its chips clear of these). */
+:root { --inset-t: max(12px, env(safe-area-inset-top)); --inset-b: max(12px, env(safe-area-inset-bottom));
+        --inset-l: max(12px, env(safe-area-inset-left)); --inset-r: max(12px, env(safe-area-inset-right)); }
+.plate { --plate-bg: color-mix(in srgb, var(--sheet) 90%, transparent); --plate-line: color-mix(in srgb, var(--ink) 30%, transparent);
+         --plate-hi: inset 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent); --plate-r: 16px; --plate-blur: blur(12px) saturate(1.2);
+         background: var(--plate-bg); border: 1px solid var(--plate-line); border-radius: var(--plate-r); box-shadow: var(--plate-hi);
+         -webkit-backdrop-filter: var(--plate-blur); backdrop-filter: var(--plate-blur); color: var(--ink); }
+
+/* the deck: the slots, the Set tab built into the frame, More; centred and capped on a wide screen, clear of a notch */
+.tc-deck { flex: 1 1 auto; min-width: 0; box-sizing: border-box; display: flex; align-items: stretch; gap: 6px; padding: 6px;
+           margin-left: max(0px, calc(env(safe-area-inset-left) - 12px), calc((100% - 640px) / 2));
+           margin-right: max(0px, calc(env(safe-area-inset-right) - 12px), calc((100% - 640px) / 2)); }
+.tc-deck:has(.macro-group.setting) { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand), var(--plate-hi); }
+.tc-deck .macro-group { flex: 1 1 auto; min-width: 0; gap: 6px; }
+.tc-deck .macro-slot, .tc-deck .tc-deck-more { min-height: 60px; padding: 8px 3px 7px; border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  font: 700 clamp(12.5px, 3.6vw, 14px)/1.1 var(--sans); letter-spacing: .01em; }
+.tc-deck .macro-slot:focus-visible, .tc-deck .tc-deck-more:focus-visible { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+@media (hover: hover) { .tc-deck .macro-slot:hover, .tc-deck .tc-deck-more:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); } }
+.tc-deck .macro-slot:active:not(:disabled), .tc-deck .tc-deck-more:active { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+.tc-deck .macro-group.setting .macro-slot { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.tc-deck .macro-slot.has-icon, .tc-deck .tc-deck-more.has-icon { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.tc-deck .macro-icon { display: block; width: 22px; height: 22px; flex: 0 0 auto; }
+.tc-deck .macro-icon svg { display: block; width: 100%; height: 100%; }
+/* a label never cut: two lines at most, broken between words */
+.tc-deck .macro-label { max-width: 100%; white-space: normal; overflow-wrap: normal; text-align: center; overflow: hidden; text-overflow: clip;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.tc-deck .macro-set { flex: 0 0 56px; min-width: 0; align-self: stretch; margin: -6px 0; padding: 8px 2px; border: 0;
+  border-inline: 1px solid var(--plate-line); border-radius: 0; background: transparent; color: var(--ink);
+  font: 700 12px/1 var(--sans); letter-spacing: .02em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.tc-deck .macro-set::before { content: ""; width: 20px; height: 20px; background: currentColor;
+  -webkit-mask: var(--deck-set-icon) center / contain no-repeat; mask: var(--deck-set-icon) center / contain no-repeat; }
+.tc-deck .macro-set:focus-visible { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+@media (hover: hover) { .tc-deck .macro-set:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); } }
+/* pressed (Done): only the colour and a brand underline change, never the size */
+.tc-deck .macro-set[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--brand) 22%, transparent); box-shadow: inset 0 -3px 0 var(--brand); }
+.tc-deck { --deck-set-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1'/%3E%3Ccircle cx='15' cy='6' r='2'/%3E%3Ccircle cx='9' cy='12' r='2'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3C/svg%3E"); }
+.tc-deck-more { flex: 0 0 64px; min-width: 0; }
+.tc-deck-drawer h3 { margin: 0 0 6px; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .tc-deck { margin-left: max(0px, calc(env(safe-area-inset-left) - 12px), calc((100% - 600px) / 2));
+             margin-right: max(0px, calc(env(safe-area-inset-right) - 12px), calc((100% - 600px) / 2)); }
+  .tc-deck .macro-slot, .tc-deck .tc-deck-more { min-height: 48px; padding: 6px 10px; font-size: 14px; }
+  .tc-deck .macro-slot.has-icon, .tc-deck .tc-deck-more.has-icon { flex-direction: row; gap: 8px; }
+  .tc-deck .macro-label { -webkit-line-clamp: 1; line-clamp: 1; }
+  .tc-deck .macro-set { flex-direction: row; flex-basis: auto; padding: 0 12px; }
+  .tc-deck-more { flex-basis: auto; }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  .tc-deck { padding: 4px; gap: 4px; }
+  .tc-deck .macro-group { gap: 4px; }
+  .tc-deck .macro-set { margin: -4px 0; }
+  .tc-deck .macro-slot, .tc-deck .tc-deck-more { min-height: 52px; padding: 5px 3px; }
+  .tc-deck .macro-icon { width: 20px; height: 20px; }
+}
+
+/* the read panel: small, mono, three levels; the page places it, taps go through it */
+.tc-read { box-sizing: border-box; min-width: 0; max-width: min(calc(100vw - var(--inset-l) - var(--inset-r)), 440px); display: grid; gap: 2px;
+  padding: 8px 11px 9px; border-radius: 12px; font: 500 12px/1.45 var(--mono); font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word; word-break: normal; pointer-events: none; }
+.tc-read-head { font-weight: 700; text-wrap: pretty; }
+.tc-read-k { margin-top: 3px; font: 700 10px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 72%, var(--sheet)); }
+.tc-read-raw { text-wrap: pretty; }
+.tc-read-list { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 18px; }
+.tc-read-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; white-space: nowrap; }
+.tc-read-row > b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.tc-read-row > span { text-align: right; }
+.tc-read-more { color: color-mix(in srgb, var(--ink) 72%, var(--sheet)); }
+@media (orientation: landscape) { .tc-read-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); } }
+
+/* Control tiles, the deck's drawer content. One control a tile: its icon and name, its state's word under them, lit
+   while its state is not the off one, a step meter along the foot. A name too wide for the room beside its icon drops
+   under the icon whole; it is never cut inside a word. */
+.tc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-width: 0; margin: 0 0 8px; }
+.tc-tiles > h4 { grid-column: 1 / -1; margin: 0; font: 600 14px/18px var(--sans); color: var(--mute); }
+@media (min-width: 600px), (max-height: 440px) { .tc-tiles.wide { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.tc-tile { position: relative; box-sizing: border-box; min-width: 0; min-height: 52px; padding: 5px 4px 9px; display: grid; justify-items: center; align-content: center; gap: 1px;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink);
+  font: 600 15px/1.2 var(--sans); text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tc-tile-face { display: contents; }
+.tc-tile-top { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 6px; min-width: 0; max-width: 100%; }
+.tc-tile-icon { flex: none; width: 20px; height: 20px; }
+.tc-tile-icon svg { display: block; width: 100%; height: 100%; }
+.tc-tile-name { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.tc-tile-value { max-width: 100%; font: 500 14px/1.15 var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tc-tile-meter { position: absolute; left: 8px; right: 8px; bottom: 3px; display: flex; gap: 3px; }
+.tc-tile-meter i { flex: 1 1 0; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.tc-tile-meter i[data-lit] { background: var(--brand); }
+.tc-tile[data-on="yes"] { background: color-mix(in srgb, var(--brand) 22%, transparent); border-color: color-mix(in srgb, var(--ink) 55%, transparent); color: var(--ink); }
+.tc-tile:active:not(:disabled) { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+.tc-tile:disabled { opacity: .6; }
+.tc-tile:focus-visible, .tc-tile:has(select:focus-visible) { outline: 3px solid var(--c3); outline-offset: 2px; }
+@media (hover: hover) { .tc-tile:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 14%, transparent); } }
+.tc-tile select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+
+/* The HUD plate, a status plate over a full-screen view, ReadPanel's sibling: small and mono, four rows; the page
+   places it, taps go through it */
+.tc-hud { box-sizing: border-box; min-width: 0; max-width: min(calc(100vw - var(--inset-l) - var(--inset-r)), 440px); display: grid; gap: 3px;
+  padding: 8px 11px 9px; border-radius: 12px; font: 500 12px/1.45 var(--mono); font-variant-numeric: tabular-nums; pointer-events: none; }
+.tc-hud-k { font: 700 10px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 72%, var(--sheet)); }
+.tc-hud-head { font-weight: 700; }
+.tc-hud-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.tc-hud-track { position: relative; display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.tc-hud-fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--brand); }
+.tc-hud-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
+
+/* The mesh page: the topics listened to and the messages heard, as lists */
+.mesh-page .panel { margin-bottom: 12px; }
+.mesh-topics, .mesh-heard { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.mesh-topics li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mesh-heard li { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
+.mesh-heard code { overflow-wrap: anywhere; }
+.mesh-heard time, .mesh-from { color: var(--mute); font: 16px var(--sans); }
+.mesh-page input[type="text"] { min-width: 0; flex: 1 1 10em; }
+.mesh-page input.mesh-kind { flex: 0 1 8em; }
+
+/* An action group (components/ActionGroup): every button of a group the same width and height, in a grid whose
+   columns come from the labels; a label wraps inside its button. `row` is the form beside a list row. */
+.acts-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.acts { display: grid; grid-template-columns: repeat(var(--acts-cols, 2), minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px; align-items: stretch; }
+.acts > .btn { width: 100%; min-width: 0; max-width: none; min-height: 48px; margin: 0; box-sizing: border-box; padding: 6px 12px; justify-content: center; gap: 6px; text-align: center; font: 600 16px/1.25 var(--sans); white-space: normal; overflow-wrap: anywhere; }
+/* a last odd one of a two-across group takes the row, so no button stands beside a hole */
+.acts[data-cols="2"] > .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.acts[data-cols="3"] > .btn:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+.acts-doing::after { content: "…"; }
+.acts-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+/* A link alone on its line is a target, 44px tall. The kit's own parts see to theirs (a record's title, a table
+   cell's link, the frame). A link an app writes alone on a line of its own markup takes this class: it becomes a box
+   of its words, 44px tall. A link with words beside it on its line needs nothing: it is in running text. */
+a.standalone { display: inline-flex; align-items: center; min-height: 44px; min-width: 24px; }   /* 24px wide at least: a link of one letter is a target too */
+.acts-foot .linkish { font-size: 16px; padding: 0; min-height: 44px; }
+.acts-foot .linkish.end { margin-left: auto; color: var(--mute); }
+.acts-foot .linkish:disabled { opacity: .5; }
+.acts-fail { margin: 0; }
+.acts-group > .confirm { margin: 0; }
+/* beside a list row: as wide as the widest label, side by side; the whole width under the row on a phone */
+.acts-group.row { flex: none; align-self: center; }
+.acts-group.row > .acts { display: inline-grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(84px, 1fr); }
+.acts-group.row > .acts > .btn { min-height: 44px; font-size: 15px; white-space: nowrap; }
+.acts-group.row > .acts > .btn:last-child { grid-column: auto; }
+.row > .acts-group.row { margin-left: auto; }
+@media (max-width: 560px) {
+  .row:has(> .acts-group) { flex-wrap: wrap; }
+  .row > .acts-group.row { flex-basis: 100%; }
+  .row > .acts-group.row > .acts { display: grid; }
+}
+
+/* v0.3.192, named .tc-nb: a notebook (components/Notebook): a shelf of entries and the open one. Side by side where
+   there is room, the shelf above the page on a phone; the open entry is marked on the shelf */
+.tc-nb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 900px) { .tc-nb { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); } }
+.tc-nb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tc-nb-list a { display: grid; gap: 2px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border: 1.5px solid var(--line); border-radius: 6px;
+             background: var(--sheet); color: var(--ink); text-decoration: none; }
+.tc-nb-list a b { font: 600 17px/1.3 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.tc-nb-list a[aria-current="true"] { border-color: var(--ink); background: var(--tint); }
+.tc-nb-list a:focus-visible, .tc-nb-back:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+@media (hover: hover) { .tc-nb-list a:hover { background: var(--tint); } }
+.tc-nb-line { font: 16px/1.4 var(--sans); color: var(--ink2); }
+.tc-nb-list small, .tc-nb-top { font: 15px/1.4 var(--sans); color: var(--mute); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.tc-nb-kind { justify-self: start; padding: 1px 8px; border: 1.5px solid var(--line); border-radius: 4px; font: 600 14px/1.4 var(--sans); color: var(--ink2); background: var(--sheet); }
+.tc-nb-kind[data-kind="model"] { border-style: dashed; border-color: var(--ink2); }   /* a model's output is never dressed as a measurement */
+.tc-nb-page { min-width: 0; }
+.tc-nb-top { margin: 0 0 4px; }
+.tc-nb-back { display: inline-flex; align-items: center; min-height: 44px; }
+.tc-nb-title { margin: 0 0 12px; overflow-wrap: anywhere; }
+.tc-nb-title:focus-visible { outline: 3px solid var(--c3); outline-offset: 4px; }
+.tc-nb-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 16px; }
+.tc-nb-figs figure { margin: 0; }
+.tc-nb-figs img { display: block; width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 4px; background: var(--sheet); }
+.tc-nb-figs figcaption { font: 15px/1.4 var(--sans); color: var(--mute); margin-top: 4px; }
+
+/* Deprecated, gone (was the font pass, kitapi's only(); the font pass's seventh face, the vector layer, kit commit
+   and the vignette rule, the sharing engine's chunk 2; the nginx section, chunk 3; the copy files out, chunk 4; each
+   page's data, chunk 5; the no-cache lines, chunk 6; the action button and the handle lookup,; a pref's own merge and
+   the lost locations, one address per exhibit, chunk 7; the vignette record and the router, E1; the vignette step's
+   fix, E1; one-tap Share and previews, E2; one tap copies, E2): the notebook's old class names, .nb and .nb-*, kept
+   for one release for a page that wrote the notebook's markup by hand. A name that short met an app's own
+   (a notebook renderer, whose notes were squeezed into a 300 px column); the kit's own components use
+   .tc-nb now, and no app was found using .nb. */
+.nb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 900px) { .nb { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); } }
+.nb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.nb-list a { display: grid; gap: 2px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border: 1.5px solid var(--line); border-radius: 6px;
+             background: var(--sheet); color: var(--ink); text-decoration: none; }
+.nb-list a b { font: 600 17px/1.3 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.nb-list a[aria-current="true"] { border-color: var(--ink); background: var(--tint); }
+.nb-list a:focus-visible, .nb-back:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+@media (hover: hover) { .nb-list a:hover { background: var(--tint); } }
+.nb-line { font: 16px/1.4 var(--sans); color: var(--ink2); }
+.nb-list small, .nb-top { font: 15px/1.4 var(--sans); color: var(--mute); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.nb-kind { justify-self: start; padding: 1px 8px; border: 1.5px solid var(--line); border-radius: 4px; font: 600 14px/1.4 var(--sans); color: var(--ink2); background: var(--sheet); }
+.nb-kind[data-kind="model"] { border-style: dashed; border-color: var(--ink2); }   /* a model's output is never dressed as a measurement */
+.nb-page { min-width: 0; }
+.nb-top { margin: 0 0 4px; }
+.nb-back { display: inline-flex; align-items: center; min-height: 44px; }
+.nb-title { margin: 0 0 12px; overflow-wrap: anywhere; }
+.nb-title:focus-visible { outline: 3px solid var(--c3); outline-offset: 4px; }
+.nb-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 16px; }
+.nb-figs figure { margin: 0; }
+.nb-figs img { display: block; width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 4px; background: var(--sheet); }
+.nb-figs figcaption { font: 15px/1.4 var(--sans); color: var(--mute); margin-top: 4px; }

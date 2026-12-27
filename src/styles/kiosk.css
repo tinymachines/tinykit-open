@@ -1,0 +1,129 @@
+/* Tornado kiosks, the shared look. Ground is an overcast grey-blue, sheets are near-white, ink is near-black. One
+   data hue carries every sequential scale; ochre and teal are the second and third series, always in that order, and
+   grey is context. An app: was storm violet, ochre, blue. The categorical set #2f55a4, #b8741a,
+   #138a72 passes the dataviz checker all-pairs on the sheet (worst CVD dE 9.9, normal 19.4), and
+   stays clear of ink; navy itself is too dark and too close to ink for a series, so it ends the
+   ramp instead. */
+:root{
+ --ground:#e2e7eb;--sheet:#f7f9fa;--ink:#16202b;--ink2:#2a3542;--mute:#5b6774;--line:#c6cdd3;--tint:#e3e8f2;
+ --c1:#2f55a4;--c2:#b8741a;--c3:#138a72;--c0:#7f8b96;--deep:#112658;--alert:#b3261e;
+ --hi:#e6c27a;--hi-alert:#ff8a7a;--on-ink:#eef1f4;--on-ink-mute:#a9b3bd;--ink-line:#34404d;
+ --disp:"Avenir Next Condensed","Gill Sans","Gill Sans MT","Arial Narrow","Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",system-ui,sans-serif;
+ --sans:"Avenir Next","Gill Sans","Gill Sans MT",Calibri,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",system-ui,sans-serif;
+ --serif:Charter,"Iowan Old Style","Bitstream Charter","Sitka Text",Cambria,Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+*{box-sizing:border-box}html{background:var(--ground)}
+/* No double-tap zoom in any browser (a widget's own touch-action still holds inside it), and no text grown when a
+   phone turns sideways; lib/viewport stops iOS zooming on a field's focus. The reader's pinch still zooms. */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--serif);padding-inline:18px}
+main{max-width:1060px;margin:0 auto;padding-block:26px 64px}
+.kicker{font:600 13px/1 var(--sans);letter-spacing:.04em;color:var(--mute);margin:0 0 12px}
+.kicker b{color:var(--ink);font-weight:600}
+h1{font:600 clamp(34px,5.4vw,58px)/1 var(--disp);letter-spacing:-.01em;margin-bottom:12px;text-wrap:balance}
+.lede{max-width:66ch;margin-bottom:22px;font-size:18px;color:var(--ink2)}
+.lede b{font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-bottom:16px;font:15px var(--sans)}
+.ctl{display:flex;align-items:center;gap:8px}
+.ctl>span,.controls>span{color:var(--mute)}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{background:none;border:0;border-right:1.5px solid var(--ink);color:var(--ink);padding:5px 11px;min-height:44px;min-width:44px;font:inherit;cursor:pointer;white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.seg button:focus-visible{outline:2px solid var(--c3);outline-offset:-3px}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.params{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15em,100%),1fr));gap:10px;margin:0 0 16px}
+.params>tc-param{--tc-param-w:100%}
+.chips button{background:none;border:1.5px solid var(--line);border-radius:4px;color:var(--mute);padding:5px 10px;font:inherit;cursor:pointer;min-width:52px;min-height:44px;box-sizing:border-box;touch-action:manipulation}
+.chips button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.chips button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+.sheet,.panel{background:var(--sheet);border-radius:6px;padding:16px 18px 14px}
+.sheet{margin-bottom:12px}
+.panel h2{font:600 24px/1.1 var(--disp);margin-bottom:6px}
+.panel h3,.sheet h3{font:600 20px/1.15 var(--disp);margin-bottom:6px}
+.panel p{margin-bottom:10px;color:var(--ink2);max-width:56ch}
+.panel p.note,.sheet p.note,p.note{color:var(--mute);font-size:15px}
+/* THE SPACE BETWEEN ELEMENTS (one global rule, not one-off margins). One token, --flow, and one rule: in a page
+   (main), its sections and panels, or a text, whatever stands under something else has --flow of air above it. A
+   heading has half as much again above it, and half of --flow below: it belongs to what it heads. So has a block that
+   opens with a heading. A part never needs a top margin of its own to stand clear of what is above it. Every selector
+   is in :where, so it weighs nothing and a part's own rule still wins; in a flow the margins collapse with the one
+   above, so nothing doubles. A row or a grid spaces its own (gap), and is not one of the places named. It takes the
+   place of the rules for .controls, dl.kv, and text against a panel. */
+:root{--flow:14px}
+:where(h1,h2,h3,h4,h5,h6,p,ul,ol,dl,figure,blockquote,pre){margin-top:0}
+:where(main,main article,main section,main .panel,main .sheet,main .ink,.md,.fold-body)>:where(:not(script,style,template))~:where(p,ul,ol,dl,table,figure,pre,blockquote,details,form,fieldset,section,article,.md,.scroll,.controls,.panel,.sheet,.ink),
+:where(main,main article,main section:not(.panel,.sheet,.ink))>:where(:not(script,style,template))~:where(div),
+:where(main,main article,main section,main .panel,main .sheet,main .ink,.md,.fold-body)>:where(:not(script,style,template,.btn))~:where(.btn,a.standalone),
+:where(:not(.panel,.sheet,.ink,script,style,template))+:where(.panel,.sheet,.ink),
+:where(.panel,.sheet,.ink)+:where(p,ul,ol,dl,table,figure){margin-top:var(--flow)}
+:where(main,main article,main section,main .panel,main .sheet,main .ink,.md,.fold-body)>:where(:not(script,style,template))~:where(h1,h2,h3,h4,h5,h6,:has(>:is(h1,h2,h3):first-child,>.md:first-child>:is(h1,h2,h3):first-child):not(.panel,.sheet,.ink)){margin-top:calc(var(--flow)*1.5)}
+:where(main,main article,main section,main .panel,main .sheet,main .ink,.md,.fold-body)>:where(h1,h2,h3,h4,h5,h6,.kicker)+:where(:not(.controls,.panel,.sheet,.ink)),
+:where(figure)>:where(*)+:where(figcaption){margin-top:calc(var(--flow)/2)}
+/* buttons that share a paragraph's line stand apart too, and so do the lines they wrap to */
+:where(main p:has(>.btn+.btn)){display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--flow)/2)}
+/* the kit's parts that are a grid, a column or a table of their own */
+:where(.pane,.compass-tile,.transcript,.mk-group,.word-diff)>:where(*){margin-top:0}
+.n{font-weight:600;font-variant-numeric:tabular-nums}
+/* a card: a link to another page as a tile (the zoo's Cards), in a grid of three (.grid3), one column on a phone. The
+   border darkens on hover and focus, never the fill. In the kit. */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin:0 0 12px;padding:0}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.card{display:block;background:var(--sheet);border:1.5px solid var(--line);border-radius:6px;padding:14px 16px;text-decoration:none;color:inherit}
+.card:focus-visible { border-color:var(--ink);outline:none }
+@media (hover: hover) { .card:hover { border-color:var(--ink);outline:none } }   /* A touch screen keeps :hover on the last thing tapped */
+.card b{display:block;font:600 22px/1.15 var(--disp)}
+.card code{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:760px){.row,.row3{grid-template-columns:1fr}}
+.ink{background:var(--ink);color:var(--on-ink);border-radius:6px;padding:18px 20px 16px}
+.ink .k{font:600 13px var(--sans);color:var(--on-ink-mute);letter-spacing:.03em;margin:0 0 4px}
+.ink b,.ink .n{color:var(--hi)}
+.ink p{margin:0 0 8px}
+.stat .k{font:600 13px var(--sans);color:var(--mute);margin:0 0 2px}
+.stat .v{font:600 30px/1.1 var(--sans);letter-spacing:-.01em}
+.stat .v small{font:500 14px var(--sans);color:var(--mute);letter-spacing:0;margin-left:4px}
+.stat p{margin:6px 0 0;font-size:15px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.ax{font:11px var(--sans);fill:var(--mute)}
+.lb{font:600 12px var(--sans);fill:var(--ink)}
+.ink .ax{fill:var(--on-ink-mute)}.ink .lb{fill:var(--on-ink)}
+.tile{stroke:var(--sheet);stroke-width:2;cursor:pointer;transition:fill .3s}
+.tile.on{stroke:var(--ink);stroke-width:3}
+.ab{font:600 12px var(--sans);pointer-events:none}
+.tv{font:11px var(--sans);pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:14px var(--sans);color:var(--mute);margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.legend i.l{height:2px;width:18px;border-radius:1px}
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:10px;font:14px var(--sans);color:var(--mute)}
+.ramp{display:flex;align-items:center;gap:8px}
+.ramp i{display:block;width:150px;height:10px;border-radius:2px;background:linear-gradient(90deg,#b9c7e6,#94a8d6,#6d87c0,#4562a3,#263f80,#112658)}
+.detail{font-size:15px;min-height:44px;margin-top:8px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font:14px var(--sans)}
+td,th{padding:5px 6px;border-top:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600;border-top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.sel td{background:var(--tint)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--on-ink);font:13px/1.35 var(--sans);padding:7px 10px;border-radius:4px;max-width:250px;opacity:0;transition:opacity .12s;z-index:9;white-space:pre-line}
+.src{margin-top:32px;color:var(--mute);font:14px/1.55 var(--sans);max-width:80ch}
+.src code{font:13px ui-monospace,Menlo,Consolas,monospace}
+:focus-visible{outline:2px solid var(--c3);outline-offset:2px}
+@media(max-width:700px){body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* An app: a phone never scrolls sideways. The causes are fixed at the source; these are the rules that keep them
+   fixed. clip, not hidden: hidden would unstick the sticky header. */
+html,body{overflow-x:clip}
+body{overflow-wrap:break-word}
+code,kbd,samp,a,.sha{overflow-wrap:anywhere}
+/* Japanese: the strict rules for where a line may break, a phrase kept whole where Chrome can find one, and no
+   slanted type (Japanese has no italics: stress is weight) */
+:lang(ja){line-break:strict;word-break:normal}
+@supports (word-break:auto-phrase){:lang(ja) :is(h1,h2,h3,h4,p,li,dt,dd,figcaption,summary,label,button,.btn){word-break:auto-phrase}}
+:lang(ja) :is(em,i,cite,blockquote,q){font-style:normal}
+:lang(ja) :is(em,i){font-weight:600}
+.row>*,.row3>*{min-width:0}
+.ctl{flex-wrap:wrap}
+.seg,.chips{flex-wrap:wrap;max-width:100%}
+.seg button{flex:1 1 auto}
+@media(max-width:700px){.panel table,.sheet table{display:block;overflow-x:auto;max-width:100%}.panel td,.panel th,.sheet td,.sheet th{white-space:nowrap}}

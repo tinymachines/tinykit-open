@@ -1,0 +1,1533 @@
+{
+  "kit": {
+    "lang": {
+      "fell": "This page has words that are not in {language} yet. They are shown in English."
+    },
+    "patch": {
+      "out": "{name}: drag a cable from here to an input, or tap here and then tap an input",
+      "in": "{name}: plug a cable in here",
+      "hint": "Drag a cable from a sensor to an input, or tap one jack and then the other.",
+      "armedOut": "{name} picked up: tap an input to plug it in, or tap it again to put it down.",
+      "armedIn": "{name} picked: tap a sensor's jack to plug it in.",
+      "cables": "Cables",
+      "cable": "{from} to {to}",
+      "unplug": "Unplug",
+      "none": "No cables yet."
+    },
+    "stepgrid": {
+      "cell": "{row}, step {n}"
+    },
+    "feature": {
+      "none": "no reading",
+      "quiet": "quiet {v}"
+    },
+    "teach": {
+      "hold": "Hold while it happens: {name}",
+      "holding": "Teaching {name}… let go when it stops",
+      "calibrate": "Hold in the quiet",
+      "calibrating": "Learning the quiet… let go",
+      "count": "{n} moments",
+      "noFeatures": "Pick at least one feature for the model to read.",
+      "noYes": "No moments of \"{name}\" with those features yet: hold the button while it happens.",
+      "noNo": "Only \"{name}\" taught so far: teach the quiet, or something else, too.",
+      "between": "{name} {lo} to {hi}",
+      "over": "{name} over {v}",
+      "under": "{name} under {v}",
+      "and": " and ",
+      "or": "; or when ",
+      "list": ", ",
+      "when": "Fires for \"{name}\" when {rule}.",
+      "never": "Never fires for \"{name}\": nothing it reads tells it apart yet.",
+      "always": "Always fires for \"{name}\": nothing it reads tells the rest apart yet.",
+      "up": "{name} up ({w})",
+      "down": "{name} down ({w})",
+      "weighs": "Fires for \"{name}\" when the weighted sum is over zero, leaning on {list}.",
+      "nearest": "Fires for \"{name}\" when most of the {k} nearest of {n} kept moments were \"{name}\", measured over {list}.",
+      "notCard": "That is not a sensor model card.",
+      "missing": "This page has no {list} to read."
+    },
+    "rule": {
+      "none": "No model yet: teach, then fit one.",
+      "firing": "{name}: firing",
+      "quiet": "{name}: not now",
+      "count": "fired {n} times",
+      "right": "Right on {right} of the {n} moments it was taught ({p}%)."
+    },
+    "spectrum": {
+      "label": "The sound's spectrum now: how loud each pitch is, low pitches on the left"
+    },
+    "spectrogram": {
+      "label": "The last few seconds of sound: time runs left to right, pitch bottom to top, and the louder a pitch the stronger its colour"
+    },
+    "roller": {
+      "label": "Controls wheel",
+      "say": "{name}, {i} of {n}",
+      "sizeBack": "Text at {p}%. Press for {to}%.",
+      "explainShort": "Explain",
+      "on": "on",
+      "off": "off",
+      "feel": {
+        "drum": "Drum",
+        "drums": {
+          "big": "Big",
+          "mid": "Middle",
+          "small": "Small"
+        },
+        "snap": "Snap",
+        "snaps": {
+          "soft": "Soft",
+          "firm": "Firm",
+          "hard": "Hard"
+        },
+        "hold": "Hold at a stop",
+        "holds": {
+          "light": "Light",
+          "mid": "Middle",
+          "strong": "Strong"
+        },
+        "travel": "Thumb travel",
+        "travels": {
+          "short": "Short",
+          "mid": "Middle",
+          "long": "Long"
+        },
+        "now": "Now: {step}° between faces, a {snap} ms snap, hold {detent}, {pitch} px of travel for one face."
+      },
+      "face": {
+        "buttons": "Buttons",
+        "help": "Help",
+        "size": "Text size",
+        "macros": "Apps"
+      }
+    },
+    "widgets": {
+      "kicker": "widgets",
+      "title": "Widgets",
+      "lede": "How the app's widgets behave for you.",
+      "keptAccount": "Your choices are kept on your account for this app, and follow you to your other devices.",
+      "keptHere": "Your choices are kept on this device. Sign in, and they are kept on your account.",
+      "reset": "Back to the first settings",
+      "menu": {
+        "title": "The Menu",
+        "look": "How the Menu looks",
+        "looks": {
+          "flat": "Flat",
+          "roller": "Roller"
+        },
+        "notes": {
+          "flat": "The header’s buttons, side by side, as on every app on the kit.",
+          "roller": "The header’s buttons on a wheel: roll it for the text size, the word helper and the apps."
+        },
+        "one": "This app’s Menu has one look: the header’s buttons, side by side."
+      },
+      "roller": {
+        "title": "The roller",
+        "note": "The wheel in the header’s corner. Change one and roll it: the change is there at once."
+      }
+    },
+    "header": {
+      "menu": "Menu",
+      "menuNew": "Menu, {n} new",
+      "apps": "Apps on the kit"
+    },
+    "mode": {
+      "auto": "Match this device",
+      "dark": "Dark",
+      "light": "Light",
+      "device": "Device",
+      "own": "Your own",
+      "said": "Theme: {now}. Press for {next}.",
+      "title": "{now}; press for {next}"
+    },
+    "menu": {
+      "signin": "Sign in",
+      "signinWhy": "to keep what you build",
+      "doors": "Doors",
+      "pages": {
+        "one": "{n} page",
+        "other": "{n} pages"
+      },
+      "open": "{open} of {n} open",
+      "textSize": "Text size",
+      "smaller": "Smaller text",
+      "larger": "Larger text",
+      "textAt": "Text at {p}%",
+      "theme": "The selected theme is {mode}",
+      "themePair": "The selected theme is {mode} {pair}",
+      "lightOrDark": "Light or dark",
+      "colours": "Colours",
+      "share": "Share this page",
+      "language": "The language is {lang}",
+      "languageLabel": "Language"
+    },
+    "notHere": {
+      "kicker": "not here",
+      "title": "Not here",
+      "lede": "There is no page at {path}. Start from the home page: {line}",
+      "home": "Home"
+    },
+    "vignette": {
+      "kicker": "a shared link",
+      "opening": "Opening the shared page",
+      "openingLede": "Asking which page this link stands for.",
+      "goneTitle": "This shared link has ended",
+      "goneLede": "It was taken down, or made to last until a date that has passed. Start from the home page: {line}",
+      "noneTitle": "Not a link of this site",
+      "noneLede": "No page here was shared at {path}. Start from the home page: {line}",
+      "awayTitle": "This shared link cannot be opened just now",
+      "awayLede": "The service that knows which page it stands for did not answer. Try again in a moment, or start from the home page.",
+      "again": "Try again"
+    },
+    "read": {
+      "label": "Read this page aloud",
+      "group": "Read aloud",
+      "pause": "Pause",
+      "goOn": "Go on",
+      "stop": "Stop",
+      "howFast": "How fast",
+      "slower": "Slower",
+      "usual": "Usual",
+      "faster": "Faster",
+      "nothing": "There is nothing here to read.",
+      "cannot": "This browser cannot read aloud."
+    },
+    "theme": {
+      "kicker": "themes",
+      "title": "Themes",
+      "lede": "How {name} looks on this device: its colours, the size of its text and the font you read in.",
+      "keptAccount": "Your choice is kept here and on your account, so your other devices and every app on your account follow.",
+      "keptBrowser": "Your choice is kept in this browser; sign in to carry it to your other devices and your other apps.",
+      "damaged": "That theme link is damaged, so nothing changed.",
+      "full": "You have {max} themes of your own, the most kept. Remove one first.",
+      "kept": "Kept: {name}.",
+      "saved": "Saved: {name}.",
+      "removed": "Removed.",
+      "myName": "My {name}",
+      "auto": "Match my device",
+      "shared": {
+        "title": "A shared theme: {name}",
+        "showing": "It is showing now. Keep it to add it to your themes.",
+        "faint": "It is showing now, but some of its text is too faint to read, so it cannot be kept. See the pairings below.",
+        "keep": "Keep it",
+        "drop": "No thanks"
+      },
+      "pick": "Pick a theme",
+      "buildFrom": "Build a theme from this one",
+      "shareThis": "Share this theme",
+      "share": "Share",
+      "shareName": "{theme}, a {app} theme",
+      "size": {
+        "title": "Text size",
+        "lede": "Everything grows together: text, buttons and charts. Turn the dial, or focus it and use the arrow keys.",
+        "reset": "Back to 100%"
+      },
+      "font": {
+        "title": "Reading font",
+        "serif": "Serif",
+        "sans": "Sans serif",
+        "sample": "Paragraphs are set in this font. Headings, labels and buttons keep theirs."
+      },
+      "yours": "Your themes",
+      "edit": "Edit",
+      "remove": "Hold to remove",
+      "build": {
+        "title": "Build a theme",
+        "lede": "The whole page is showing your theme as you go. Nothing is kept until you save.",
+        "name": "Name",
+        "more": "More colours",
+        "saveChanges": "Save changes",
+        "save": "Save theme",
+        "discard": "Discard"
+      },
+      "faint": {
+        "one": "{n} pairing is too faint to read. Fix it to save.",
+        "other": "{n} pairings are too faint to read. Fix them to save."
+      },
+      "allReadable": "Every pairing is readable.",
+      "passes": "Passes",
+      "tooFaint": "Too faint",
+      "ratio": "{ratio} : 1, needs {need}",
+      "colourOf": "{label} colour",
+      "hexOf": "{label}, as a hex code",
+      "edge": {
+        "colour": "Crest or line colour",
+        "label": "Footer edge",
+        "what": "where the page meets the footer",
+        "wave": "A wave, with a crest",
+        "lineColour": "A straight line, in a colour",
+        "line": "A straight line, plain",
+        "none": "No line"
+      },
+      "names": {
+        "paper": "Paper",
+        "night": "Night",
+        "bold-light": "Bold light",
+        "bold-dark": "Bold dark",
+        "cyan": "Cyan",
+        "cyan-paper": "Cyan paper",
+        "nightlime": "Night and lime",
+        "ember": "Ember",
+        "astro": "Black and yellow",
+        "datasheet": "Datasheet",
+        "instrument": "Instrument",
+        "warm-paper": "Cream",
+        "warm-night": "Warm night"
+      },
+      "tokens": {
+        "ground": {
+          "label": "Page",
+          "what": "the page behind everything"
+        },
+        "sheet": {
+          "label": "Panels",
+          "what": "panels, cards, the header and the menu"
+        },
+        "ink": {
+          "label": "Text",
+          "what": "headings, labels and buttons"
+        },
+        "mute": {
+          "label": "Quiet text",
+          "what": "small labels, dates and notes"
+        },
+        "brand": {
+          "label": "Brand",
+          "what": "the name in the header, the Menu button, links in the menu"
+        },
+        "brandBg": {
+          "label": "Footer",
+          "what": "the footer and its edge"
+        },
+        "onInk": {
+          "label": "Footer text",
+          "what": "text on the footer"
+        },
+        "line": {
+          "label": "Lines",
+          "what": "borders and rules"
+        },
+        "ink2": {
+          "label": "Body text",
+          "what": "paragraphs"
+        },
+        "tint": {
+          "label": "Highlight",
+          "what": "notices and the fill under a hovered button"
+        },
+        "onInkMute": {
+          "label": "Footer quiet text",
+          "what": "the build line in the footer"
+        },
+        "alert": {
+          "label": "Warning",
+          "what": "error messages"
+        },
+        "mapSea": {
+          "label": "Map sea",
+          "what": "water on the maps"
+        },
+        "mapLand": {
+          "label": "Map land",
+          "what": "land on the maps"
+        },
+        "mapLine": {
+          "label": "Map coast",
+          "what": "coastlines on the maps"
+        }
+      },
+      "checks": {
+        "inkSheet": "Text on panels",
+        "inkGround": "Text on the page",
+        "ink2Sheet": "Body text on panels",
+        "muteSheet": "Quiet text on panels",
+        "muteGround": "Quiet text on the page",
+        "ink2Tint": "Body text on a highlight",
+        "inkTint": "Text on a highlight",
+        "inkSolid": "Text on a solid button",
+        "linkSheet": "A link on panels",
+        "linkGround": "A link on the page",
+        "brandSheet": "Brand on panels",
+        "brandGround": "Brand on the page",
+        "menuInk": "Text in the Menu",
+        "menuQuiet": "Quiet text in the Menu",
+        "menuMark": "The Menu's mark for where you are",
+        "footerText": "Footer text on the footer",
+        "footerQuiet": "Footer quiet text on the footer",
+        "alertSheet": "Warnings on panels",
+        "alertGround": "Warnings on the page",
+        "chartBlue": "Chart blue on panels",
+        "chartOchre": "Chart ochre on panels",
+        "chartTeal": "Chart teal on panels (and the focus ring)",
+        "markBody": "The bio mark on the footer",
+        "markDot": "The bio mark's dot on the footer"
+      }
+    },
+    "app": {
+      "kicker": "this app",
+      "title": "This app",
+      "lede": "{name} on this device: whether it is installed, which version is running, what it keeps for offline use, and which app features this browser supports.",
+      "installed": {
+        "title": "Installed",
+        "yes": "Yes. You are using the installed app.",
+        "no": "Not in this window. You are using {name} in the browser."
+      },
+      "version": {
+        "title": "Version",
+        "running": "running",
+        "built": "built",
+        "offline": "offline copy",
+        "offlineFiles": "{version} · {n} files",
+        "starting": "starting…",
+        "noCopy": "none: this browser is not keeping one",
+        "update": "update",
+        "waiting": "a new version is waiting",
+        "noneWaiting": "none waiting",
+        "reload": "Reload to the new version"
+      },
+      "check": {
+        "label": "Check for a new version",
+        "working": "Checking",
+        "ready": "A new version is ready.",
+        "newest": "This is the newest version."
+      },
+      "kept": {
+        "title": "Kept on this device",
+        "files": "app files",
+        "space": "space used",
+        "spaceOf": "{used} of the {quota} the browser allows",
+        "spaceUnknown": "the browser does not say",
+        "forGood": "kept for good",
+        "persisted": "yes: the browser will not clear it",
+        "notPersisted": "no: the browser may clear it when space runs low",
+        "refresh": "background refresh",
+        "on": "on",
+        "off": "off",
+        "shared": "shared with the app",
+        "inbox": "{n} in the inbox"
+      },
+      "asking": "Asking the browser",
+      "keep": {
+        "label": "Keep the app's data",
+        "yes": "The browser will keep the app's data.",
+        "no": "The browser said no. Installing the app usually changes its answer."
+      },
+      "refresh": {
+        "label": "Refresh the {noun} now",
+        "working": "Refreshing",
+        "noAnswer": "The app's worker did not answer.",
+        "done": {
+          "one": "Refreshed {n} {thing}.",
+          "other": "Refreshed {n} {thing}."
+        },
+        "doneFiles": {
+          "one": "Refreshed {n} file.",
+          "other": "Refreshed {n} files."
+        },
+        "turnOn": "Turn on background refresh",
+        "on": "Background refresh is on.",
+        "unsupported": "This browser has no background refresh.",
+        "notAllowed": "The browser has not allowed it. Chrome allows it for installed apps you use often."
+      },
+      "badge": {
+        "label": "Try the icon badge",
+        "working": "Setting it",
+        "look": "Look at the app's icon. The badge clears in 10 seconds."
+      },
+      "feats": "What this browser supports",
+      "yes": "Yes",
+      "no": "No",
+      "feat": {
+        "offline": {
+          "name": "Works offline",
+          "what": "the app is kept on this device",
+          "withData": "the app and the {noun} are kept on this device"
+        },
+        "share": {
+          "name": "Share sheet",
+          "what": "the Share button opens your phone's own share menu"
+        },
+        "badge": {
+          "name": "Icon badge",
+          "what": "a number on the installed app's icon"
+        },
+        "notify": {
+          "name": "Notifications",
+          "what": "alerts from the app, once you allow them"
+        },
+        "push": {
+          "name": "Push",
+          "what": "alerts that arrive while the app is closed (coming with alerts)"
+        },
+        "refresh": {
+          "name": "Background refresh",
+          "what": "the app's data refreshes while the app is closed (installed Chrome)",
+          "withData": "the {noun} refresh while the app is closed (installed Chrome)"
+        },
+        "send": {
+          "name": "Background send",
+          "what": "work saved offline is sent when the connection returns (nothing uses it yet)"
+        },
+        "files": {
+          "name": "Open files",
+          "what": "open data files with {name} from your computer",
+          "withPage": "open data files with {name} from your computer: they open in Files"
+        },
+        "wake": {
+          "name": "Keep screen on",
+          "what": "a kiosk or a live page can hold the screen awake (coming with the sensors page)"
+        },
+        "storage": {
+          "name": "Durable storage",
+          "what": "the browser will not clear what the app keeps"
+        },
+        "gpu": {
+          "name": "Graphics card",
+          "what": "WebGPU, for the lab's models"
+        }
+      },
+      "install": {
+        "done": "Installed. The app opens offline on the last data it saw.",
+        "home": "Add to your home screen",
+        "ios": {
+          "shareBefore": "Tap ",
+          "share": "Share",
+          "shareAfter": " in Safari's toolbar.",
+          "addBefore": "Scroll down and tap ",
+          "add": "Add to Home Screen",
+          "addAfter": ".",
+          "confirmBefore": "Tap ",
+          "confirm": "Add",
+          "confirmAfter": ".",
+          "note": "Installed, the app works offline and Safari will not clear its data."
+        },
+        "safari": {
+          "title": "Open in Safari to install",
+          "lede": "Safari is the only browser on iOS that can add an app to the home screen.",
+          "copy": "Copy this page's link"
+        },
+        "title": "Install the app",
+        "lede": "It opens offline on the last data it saw, and updates itself when it is online.",
+        "button": "Install",
+        "other": "Use your browser's menu or share options; the app then works offline."
+      },
+      "update": {
+        "ready": "A new version of {name} is ready.",
+        "reload": "Reload"
+      }
+    },
+    "files": {
+      "kicker": "your files",
+      "title": "Your files",
+      "lede": {
+        "unsupported": "This browser cannot keep files for the app. A current Safari, Chrome, Firefox or Edge can.",
+        "account": "Kept on this device and in your account, so every device you sign in on has them. Only {app} can see them.",
+        "deviceBefore": "Kept on this device.",
+        "signIn": "Sign in",
+        "deviceAfter": "and they join your account, so every device you sign in on has them.",
+        "only": "Kept on this device, for {app} only."
+      },
+      "state": {
+        "kept": "In your account",
+        "waiting": "Waiting to send",
+        "sending": "Sending",
+        "device": "On this device",
+        "sendingAt": "Sending {p}%"
+      },
+      "changed": "changed",
+      "newName": "New name",
+      "rename": "Rename",
+      "cancel": "Cancel",
+      "download": "Download",
+      "downloading": "Getting the file",
+      "holdDelete": "Hold to delete",
+      "pick": {
+        "kept": "Kept",
+        "keeping": "Keeping it on this device",
+        "sending": "Sending to your account",
+        "waiting": "Kept on this device, waiting to send"
+      },
+      "add": "Add files",
+      "used": "{used} of {limit} used",
+      "syncing": "syncing",
+      "space": "Space used",
+      "sharedHere": {
+        "one": "A file shared to {app} from another app is now here.",
+        "other": "{n} files shared to {app} from another app are now here."
+      },
+      "send": {
+        "title": "Send to your account",
+        "always": "Always",
+        "wifi": "On Wi-Fi only",
+        "hold": "When I say",
+        "noWifi": "This browser does not say whether it is on Wi-Fi, so that choice is not offered here.",
+        "heldHold": "Files stay on this device until you press Send now.",
+        "heldSome": "Some files are being kept on this device for now.",
+        "heldWifi": "Not on Wi-Fi, so files stay on this device for now.",
+        "counts": "Waiting to send: {n}. To fetch: {g}.",
+        "now": "Send now",
+        "sending": "Sending"
+      },
+      "tryNow": "Try now",
+      "syncingNow": "Syncing",
+      "empty": {
+        "title": "Nothing yet",
+        "body": "Add a file above. It stays here when you close the app."
+      },
+      "shelf": {
+        "heading": "Kept on this device",
+        "closed": "This browser will not let this site keep anything on this device.",
+        "count": "{n} {unit}, {size}.",
+        "hidden": {
+          "one": "{n} kept here under another account is hidden until it signs in.",
+          "other": "{n} kept here under another account are hidden until it signs in."
+        },
+        "using": "Using {mine}, of the {quota} this browser allows.",
+        "persisted": "This browser has agreed to keep them.",
+        "mayClear": "This browser may clear these if it runs short of room. Save all as one file to be safe.",
+        "mayClearIos": "This browser may clear these if it runs short of room, or after seven days unused in Safari unless {app} is on the Home Screen. Save all as one file to be safe.",
+        "anyone": "Anyone using this browser can read what is kept here.",
+        "find": "Find in what is kept",
+        "matched": "{n} of {all} kept {unit}.",
+        "noMatch": "No kept {unit} has “{q}” in {where}.",
+        "filterWhat": "its title or the line under it",
+        "kept": "Kept",
+        "keptEnd": ".",
+        "holdDelete": "Hold to delete from this device",
+        "keep": "Keep it",
+        "deleteLabel": "Delete {title}",
+        "delete": "Delete",
+        "holdDeleteAll": {
+          "one": "Hold to delete all {n}",
+          "other": "Hold to delete all {n}"
+        },
+        "backup": "Backup.",
+        "backupNote": "One file holding everything kept here, to keep somewhere safe or to restore in another browser. It stays on your device; nothing is sent.",
+        "save": "Save a backup file",
+        "saving": "Making the backup",
+        "restore": "Restore from a backup file",
+        "deleted": "Deleted from this device.",
+        "cleared": "Cleared. Nothing is kept on this device now.",
+        "saved": "Saved the backup as {file}.",
+        "alreadyHere": {
+          "one": "{n} was already here",
+          "other": "{n} were already here"
+        },
+        "restored": {
+          "one": "Restored {n} {unit} from the backup.",
+          "other": "Restored {n} {unit} from the backup."
+        },
+        "restoredAnd": {
+          "one": "Restored {n} {unit} from the backup; {here}.",
+          "other": "Restored {n} {unit} from the backup; {here}."
+        },
+        "nothingNew": "Nothing new: {here}.",
+        "nothingIn": "Nothing in {file} to restore.",
+        "refused": {
+          "one": "{n} refused: its contents do not match the hash it carries, so the file was damaged on the way.",
+          "other": "{n} refused: their contents do not match the hashes they carry, so the file was damaged on the way."
+        },
+        "unreadable": {
+          "one": "{n} could not be read: it is not whole, or not a record this site keeps.",
+          "other": "{n} could not be read: they are not whole, or not records this site keeps."
+        }
+      }
+    },
+    "share": {
+      "button": "Share",
+      "title": "Share",
+      "close": "Close",
+      "noMenu": "This browser would not open its Share menu. Copy the link instead.",
+      "linkCopied": "Link copied",
+      "selectLink": "Select the link below and copy it",
+      "making": "Making the link",
+      "moreWays": "More ways to share",
+      "tapAgain": "The link is ready. Tap again to send it.",
+      "pictureCopied": "Picture copied",
+      "noCopyPicture": "This browser would not copy the picture. Save it instead.",
+      "notServer": "That is not a server name. It looks like mastodon.social",
+      "cardAlt": "The picture this link shows: {name}",
+      "withPicture": "Share with picture…",
+      "native": "Share…",
+      "copyLink": "Copy link",
+      "copyPicture": "Copy picture",
+      "savePicture": "Save picture",
+      "world": {
+        "sending": "Sharing to World…",
+        "done": "Shared to World",
+        "button": "Share to World",
+        "note": "Onto this app's station on World, as you."
+      },
+      "sendTo": "Send to",
+      "mastodon": {
+        "server": "Your Mastodon server",
+        "go": "Share there",
+        "change": "Change Mastodon server"
+      },
+      "qr": {
+        "hide": "Hide QR code",
+        "show": "QR code",
+        "label": "QR code for {url}",
+        "caption": "Point another phone's camera at it."
+      },
+      "link": "The link",
+      "yourFiles": "Your files",
+      "files": "Files",
+      "kicker": "shared with {app}",
+      "heading": "Shared with {app}",
+      "lede": "What you have shared to {app} from other apps, using your phone's Share menu.",
+      "toFilesBefore": "Links and words stay on this device. Files go into",
+      "toFilesAfter": ", which your account keeps when you are signed in.",
+      "local": "It stays on this device. Nothing here is sent anywhere.",
+      "added": "Added: {what}",
+      "addedFiles": {
+        "one": "{n} file, kept in {where}",
+        "other": "{n} files, kept in {where}"
+      },
+      "keeping": {
+        "one": "Keeping it in Your files",
+        "other": "Keeping them in Your files"
+      },
+      "openIn": {
+        "one": "Open it in Your files",
+        "other": "Open them in Your files"
+      },
+      "empty": {
+        "title": "Nothing yet",
+        "before": "Install the app, then pick",
+        "after": "in any app's Share menu. The link or text lands here."
+      },
+      "filesIn": {
+        "one": "{n} file, in {where}",
+        "other": "{n} files, in {where}"
+      },
+      "remove": "Remove",
+      "removeAll": "Remove all"
+    },
+    "sensors": {
+      "shortcuts": "Shortcuts",
+      "done": "Done",
+      "edit": "Edit",
+      "yours": "Your shortcuts",
+      "none": "No shortcuts. Tap Edit to pick some.",
+      "pickAccount": "Pick up to {n}. They are kept on your account.",
+      "pickDevice": "Pick up to {n}. They are kept on this device.",
+      "kicker": "sensors",
+      "title": "Sensors",
+      "lede": "Everything this phone can sense that a web page may read, live. Nothing is asked for until you tap Start, and nothing is recorded or sent: these are your phone's own readings, not the lake's data.",
+      "alerts": "Alerts",
+      "notifying": "Notifying: on",
+      "notify": "Notify me in the background",
+      "noAlerts": "None. Alerts come from the sensors below: low battery, offline, a rough position, a loud sound, a hard jolt.",
+      "serious": "▲ Serious",
+      "warning": "● Warning",
+      "alertTitle": "{title}.",
+      "blocked": "Notifications are blocked for this site; alerts show here only.",
+      "live": "Live",
+      "tickerEmpty": "Start a sensor below and its readings crawl here",
+      "offLocation": "Location is off in your device settings (Account).",
+      "offMicrophone": "The microphone is off in your device settings (Account).",
+      "offCamera": "The camera is off in your device settings (Account).",
+      "offWake": "Keeping the screen on is off in your device settings (Account).",
+      "heading": "Heading",
+      "tilt": "Tilt",
+      "turning": "Turning",
+      "push": "Push",
+      "cannot": "What a web page cannot read",
+      "cannotBody": "Phones carry more sensors than browsers let a page reach. These stay out of reach for now: air pressure (the barometer), temperature, humidity and the step counter. A light sensor and the raw magnetometer are only behind a Chrome setting. The light tile reads the camera's picture instead."
+    },
+    "scan": {
+      "noName": "no name",
+      "copy": "Copy",
+      "copied": "Copied.",
+      "noCopy": "This browser would not copy. Select the text and copy it.",
+      "linkTo": "A link to ",
+      "pretends": "This link carries a name or password before the host, a way links pretend to go somewhere else. It goes to {host}.",
+      "open": "Open {host}",
+      "wifi": "A Wi-Fi network",
+      "network": "Network",
+      "unnamed": "(no name)",
+      "hidden": ", hidden",
+      "password": "Password",
+      "none": "none",
+      "security": "Security",
+      "join": "A web page cannot join a network for you. In the phone’s Wi-Fi settings, pick {name} and paste the password.",
+      "joinIt": "A web page cannot join a network for you. In the phone’s Wi-Fi settings, pick the network and paste the password.",
+      "copyPassword": "Copy the password",
+      "email": "An email address",
+      "writeTo": "Write to {to}",
+      "phone": "A phone number",
+      "call": "Call {number}",
+      "sms": "A text message to send",
+      "text": "Text {number}",
+      "place": "A place",
+      "map": "Open in a map",
+      "contact": "A contact: {name}",
+      "plain": "Text",
+      "cameraOff": "The camera is off in your device settings (Account). A photo of a code still reads.",
+      "kicker": "scan",
+      "title": "Scan a code",
+      "lede": "Point the camera at a QR code, or pick a photo or a screenshot of one. It is read on this phone; nothing is sent. You see what it holds before anything opens.",
+      "another": "Scan another",
+      "lately": "Lately",
+      "kept": {
+        "one": "Kept on this device only, the last {n}.",
+        "other": "Kept on this device only, the last {n}."
+      },
+      "forget": "Forget these"
+    },
+    "look": {
+      "noneToday": "none today",
+      "noGeo": "This browser cannot say where it is.",
+      "asking": "Asking where you are…",
+      "refused": "Location was refused, so the sky cannot be placed. Allow location for this site to see it.",
+      "noPosition": "No position came ({why}).",
+      "sun": "Sun",
+      "moonLabel": "Moon, {phase}",
+      "northStar": "North Star",
+      "cameraOff": "The camera is off in your device settings (Account), so the sky is drawn on a plain view.",
+      "below": "{az}° ({compass}), {alt}° below the horizon",
+      "up": "{az}° ({compass}), {alt}° up",
+      "kicker": "look at the sky",
+      "title": "Look at the sky",
+      "lede": "Hold the phone up and see the sky drawn on the world: where the sun is and the path it takes today, the moon in its phase, the North Star, even when they are below the horizon or behind a cloud. Worked out on this phone from the time and where you are; nothing is sent.",
+      "where": "The sky depends on where you stand. {name} asks the phone once, and keeps it only on this page.",
+      "useHere": "Use where I am",
+      "locationOff": "Location is off in your device settings (Account), so the sky cannot be placed. The view still shows the compass points.",
+      "sky": "Your sky now",
+      "riseSet": "Sunrise, sunset",
+      "times": "{rise}, {set}",
+      "moon": "Moon",
+      "moonRow": "{pos}; {phase}, {lit}% lit, {miles} miles away",
+      "you": "You",
+      "youRow": "{lat}, {lon}, to within {within}",
+      "align": "Phones find north by a magnet, which can be off by ten degrees or more. To correct it, point the middle of the view at the sun (through the camera; never look straight at the sun), then press:",
+      "aligned": "The sun is in the middle",
+      "accuracy": "The sun is placed to a hundredth of a degree and the moon to about one; the phone’s compass is the rough part. A sideways drag on the view nudges it.",
+      "measure": "Measure",
+      "measureLede": "A tape measure through the camera, in real AR: the phone finds the floor or the table, you tap each end."
+    },
+    "wait": {
+      "looking": "Looking for {what}.",
+      "failedRead": "Could not read {what}: {why}.",
+      "failed": "Could not {verb} {what}: {why}.",
+      "failedLead": "{lead}: {why}.",
+      "staleBefore": "Showing what was read ",
+      "staleAfter": "; the latest read failed: {why}.",
+      "readBefore": "Read ",
+      "readAfter": ".",
+      "refreshing": "Refreshing",
+      "reloading": "Loading the page again",
+      "letGo": "Let go to refresh",
+      "pull": "Pull to refresh"
+    },
+    "ago": {
+      "now": "just now",
+      "min": "{n} min ago",
+      "hour": {
+        "one": "{n} hour ago",
+        "other": "{n} hours ago"
+      },
+      "day": {
+        "one": "{n} day ago",
+        "other": "{n} days ago"
+      },
+      "month": {
+        "one": "{n} month ago",
+        "other": "{n} months ago"
+      },
+      "year": {
+        "one": "{n} year ago",
+        "other": "{n} years ago"
+      }
+    },
+    "units": {
+      "none": "none",
+      "days": {
+        "one": "{n} day",
+        "other": "{n} days"
+      }
+    },
+    "chip": {
+      "opensIn": "Opens in {name}",
+      "family": "{name}, its hue in the family"
+    },
+    "w": {
+      "abbr": {
+        "n": "N",
+        "nne": "NNE",
+        "ne": "NE",
+        "ene": "ENE",
+        "e": "E",
+        "ese": "ESE",
+        "se": "SE",
+        "sse": "SSE",
+        "s": "S",
+        "ssw": "SSW",
+        "sw": "SW",
+        "wsw": "WSW",
+        "w": "W",
+        "wnw": "WNW",
+        "nw": "NW",
+        "nnw": "NNW"
+      },
+      "dir": {
+        "n": "north",
+        "nne": "north-northeast",
+        "ne": "northeast",
+        "ene": "east-northeast",
+        "e": "east",
+        "ese": "east-southeast",
+        "se": "southeast",
+        "sse": "south-southeast",
+        "s": "south",
+        "ssw": "south-southwest",
+        "sw": "southwest",
+        "wsw": "west-southwest",
+        "w": "west",
+        "wnw": "west-northwest",
+        "nw": "northwest",
+        "nnw": "north-northwest"
+      },
+      "compass": {
+        "label": "Heading",
+        "ask": "Use the phone's compass",
+        "tap": "Tap the button to follow the phone. Until then, drag the needle.",
+        "none": "No compass here. Drag the needle, or use the arrow keys, to pick a direction.",
+        "denied": "The phone said no to the compass. Drag the needle instead.",
+        "live": "Following the phone's compass. Hold it flat.",
+        "noReading": "No compass reading on this device. Drag the needle, or use the arrow keys, to pick a direction.",
+        "said": "{d} degrees, {dir}"
+      },
+      "dial": {
+        "value": "Value"
+      },
+      "hardware": {
+        "busy": "busy",
+        "idle": "idle",
+        "waiting": "waiting",
+        "failed": "failed",
+        "session": "session",
+        "none": "no GPU",
+        "unknown": "memory not known",
+        "memory": "{used} of {total} {unit}",
+        "gpu": "{n} GPU",
+        "gpus": "{n} GPUs"
+      },
+      "model": {
+        "training": "training now",
+        "answering": "only answering, nothing trained",
+        "answeringBrief": "only answering",
+        "step": "step {step}",
+        "stepOf": "step {step} of {of}",
+        "frozen": "frozen",
+        "trained": "trained"
+      },
+      "feynman": {
+        "choose": "Choose a diagram",
+        "vertices": {
+          "one": "{n} vertex",
+          "other": "{n} vertices"
+        },
+        "loops": {
+          "one": "{n} loop",
+          "other": "{n} loops"
+        },
+        "tree": "no loops",
+        "picture": "{name}: a Feynman diagram, {facts}",
+        "unnamed": "Unnamed",
+        "amplitude": "Amplitude, in outline",
+        "amplitudeNote": "The number at each vertex, and one factor for each line between vertices. Nothing is integrated.",
+        "broken": "Why this diagram is not allowed",
+        "starter": {
+          "electron-scattering": "Electron scattering",
+          "muon-pair": "Electron and positron to a muon pair",
+          "beta-decay": "Beta decay",
+          "magnetic-moment": "The electron's magnetic moment, one loop",
+          "vacuum-polarization": "Vacuum polarization",
+          "gluon-fusion": "Two gluons to a Higgs, through a top loop",
+          "higgs-to-photons": "A Higgs to two photons, through a W loop"
+        },
+        "p": {
+          "syntax": "Line {n}: \"{text}\" is not a line of a diagram. Write a particle, then where it starts and ends, as in \"e in -> a\".",
+          "particle": "Line {n}: there is no particle called \"{name}\".",
+          "vertex-name": "Line {n}: \"{name}\" cannot name a vertex. A line starts at \"in\" or a vertex and ends at a vertex or \"out\".",
+          "no-vertex": "Line {n}: a line must touch a vertex. This one runs from in to out.",
+          "at-range": "Line {n}: a place is two numbers from 0 to 100, across and down.",
+          "at-vertex": "Line {n}: no line touches a vertex called \"{vertex}\".",
+          "empty": "There are no lines yet.",
+          "label": "Line {n}: \"{label}\" cannot be a label. A label is one to four letters or digits, as in \"1\" or \"p1\".",
+          "label-internal": "Line {n}: only a line coming in or going out can carry a label, and this one runs between two vertices.",
+          "label-twice": "Line {n}: another line on the same side already carries the label \"{label}\".",
+          "ends": "Line {id}: an internal line ends on two vertices, and an incoming or outgoing line on one.",
+          "legs": {
+            "one": "Vertex {vertex}: {n} line meets here. A vertex joins three or four.",
+            "other": "Vertex {vertex}: {n} lines meet here. A vertex joins three or four."
+          },
+          "not-allowed": "Vertex {vertex}: {legs} do not meet at a vertex of the {theory}.",
+          "charge": "Vertex {vertex}: charge is not conserved. {in} comes in and {out} goes out.",
+          "quark": "Vertex {vertex}: a quark line is not continuous. Arrows in: {in}. Arrows out: {out}.",
+          "lepton": "Vertex {vertex}: a lepton line is not continuous. Arrows in: {in}. Arrows out: {out}.",
+          "colour": "Vertex {vertex}: colour ends here. {particle} carries colour and nothing else at this vertex does."
+        }
+      },
+      "hold": {
+        "how": "Press and hold for {s} seconds",
+        "done": "Confirmed"
+      },
+      "imu": {
+        "level": {
+          "ask": "Use the phone's tilt sensor",
+          "missing": "No tilt sensor here. Drag the bubble, or use the arrow keys, to set a tilt.",
+          "askNote": "Tap the button to follow the phone. Until then, drag the bubble.",
+          "deniedNote": "The phone said no to the tilt sensor. Drag the bubble instead.",
+          "liveNote": "Following the phone. Lay it flat, screen up, to find level.",
+          "label": "Tilt",
+          "level": "Level",
+          "off": "off level",
+          "levelSaid": "level",
+          "offSaid": "{n} degrees off level, {says}",
+          "topUp": "top up {n}°",
+          "topDown": "top down {n}°",
+          "right": "right side down {n}°",
+          "left": "left side down {n}°",
+          "topUpSaid": "top up {n} degrees",
+          "topDownSaid": "top down {n} degrees",
+          "rightSaid": "right side down {n} degrees",
+          "leftSaid": "left side down {n} degrees"
+        },
+        "gyro": {
+          "ask": "Use the phone's gyroscope",
+          "missing": "No gyroscope here. On a phone this shows how fast it is being turned.",
+          "askNote": "Tap the button to read the phone's gyroscope.",
+          "deniedNote": "The phone said no to the gyroscope.",
+          "liveNote": "Turn the phone. Each bar is one way of turning.",
+          "label": "Turning rate",
+          "spin": "Spin",
+          "spinHow": "flat, like a dial",
+          "tip": "Tip",
+          "tipHow": "top toward you or away",
+          "roll": "Roll",
+          "rollHow": "side to side",
+          "perSecond": "° a second",
+          "still": "not turning",
+          "slow": "turning slowly",
+          "turning": "turning",
+          "fast": "spinning fast"
+        },
+        "accel": {
+          "ask": "Use the phone's accelerometer",
+          "missing": "No accelerometer here. On a phone this shows how hard it is being pushed, and which way.",
+          "askNote": "Tap the button to read the phone's accelerometer.",
+          "deniedNote": "The phone said no to the accelerometer.",
+          "liveNote": "The dot moves the way the phone is pushed. In a car that is braking, speeding up and cornering.",
+          "rest": "at rest",
+          "gentle": "a gentle push",
+          "firm": "a firm push",
+          "hard": "a hard jolt",
+          "peak": "hardest so far {g} g",
+          "gravity": "gravity not separated on this phone",
+          "said": "Push on the phone: {g} g, {feel}"
+        }
+      },
+      "measure": {
+        "go": "Measure with the camera",
+        "drop": "Drop a point",
+        "undo": "Undo",
+        "done": "Done",
+        "start": "Move the phone slowly over a floor or a table until the ring sits on it.",
+        "ready": "Measures what the camera sees: a table, a doorway, a room. Good to an inch or two over a few feet.",
+        "noIphone": "Measuring through the camera needs WebXR AR, which Safari on iPhone does not have. iPhone's own Measure app does this.",
+        "noXr": "Measuring through the camera needs WebXR AR: Chrome on an Android phone with Google Play Services for AR. This browser does not have it.",
+        "failed": "The camera view would not start ({why}).",
+        "stretches": {
+          "one": "{n} stretch, {total} in all; the last {last}",
+          "other": "{n} stretches, {total} in all; the last {last}"
+        },
+        "other": "Now the other end: move there and tap.",
+        "first": "Tap where the measure starts."
+      },
+      "param": {
+        "of": "{i} of {n}",
+        "choose": "Choose",
+        "said": {
+          "one": "{label}: {value}, {i} of {n} choice",
+          "other": "{label}: {value}, {i} of {n} choices"
+        },
+        "saidNone": {
+          "one": "{label}: not chosen, {n} choice",
+          "other": "{label}: not chosen, {n} choices"
+        }
+      },
+      "params": {
+        "choose": "choose",
+        "none": "not chosen",
+        "said": {
+          "one": "{label}: {value}, {n} choice",
+          "other": "{label}: {value}, {n} choices"
+        },
+        "more": "More"
+      },
+      "pick": {
+        "choose": "Choose files",
+        "camera": "Take a photo",
+        "drop": "or drop them here, or paste. ",
+        "picked": "Picked {name}",
+        "pickedMany": {
+          "one": "Picked {n} file",
+          "other": "Picked {n} files"
+        }
+      },
+      "reader": {
+        "role": "reader",
+        "passage": "This passage",
+        "remove": "Remove",
+        "end": "The end",
+        "of": "{i} of {n}",
+        "highlight": "Highlight {color}",
+        "highlighted": "Highlighted {color}",
+        "color": {
+          "yellow": "yellow",
+          "pink": "pink",
+          "blue": "blue",
+          "green": "green"
+        }
+      },
+      "scan": {
+        "go": "Scan with the camera",
+        "stop": "Stop",
+        "light": "Light",
+        "photo": "Read a photo",
+        "noCamera": "No camera this page may use here. A photo of a code still reads.",
+        "hidden": "Stopped while the page was out of sight.",
+        "asking": "Asking for the camera…",
+        "refused": "The camera was refused. Allow it for this site to scan, or read a photo of the code instead.",
+        "none": "There is no camera here. A photo of a code still reads.",
+        "failed": "The camera would not start ({why}).",
+        "point": "Point the camera at a code. It reads by itself.",
+        "reading": "Reading the picture…",
+        "notPicture": "That file is not a picture this browser can open.",
+        "noCode": "No code found in that picture. A sharper or closer photo may read.",
+        "readKit": "Read: a version {version} code, level {level}.",
+        "read": "Read."
+      },
+      "scrub": {
+        "time": "Time",
+        "day": "Day",
+        "span": "{from} to {to}"
+      },
+      "ticker": {
+        "latest": "Latest",
+        "back": "Back",
+        "next": "Next",
+        "pause": "Pause",
+        "play": "Play"
+      },
+      "look": {
+        "view": "The view, with the horizon and the points drawn on it",
+        "go": "Look through the camera",
+        "follow": "Follow the phone",
+        "full": "Full screen",
+        "reset": "Reset view",
+        "stop": "Stop",
+        "groundLabel": "The ground below the horizon",
+        "levelLabel": "Keep the horizon level as the phone twists",
+        "zoom": "Zoom",
+        "levelOn": "Level: on",
+        "levelOff": "Level: off",
+        "ground": {
+          "off": "Ground: off",
+          "shade": "Ground: shaded",
+          "solid": "Ground: solid"
+        },
+        "up": "{alt}° up",
+        "facingUp": "Facing {dir}, {alt}° up{zoom}.",
+        "facingDown": "Facing {dir}, {alt}° down{zoom}.",
+        "zoomIn": ", zoomed {z}×",
+        "zoomOut": ", zoomed out to {z}×",
+        "inView": "In view: {list}.",
+        "noSensor": "No orientation sensor here: drag the view, or use the arrow keys, to look around.",
+        "noCamera": "No camera this page may use here: the points are drawn on a plain view.",
+        "refused": "The camera was refused, so the points are drawn on a plain view. Allow the camera for this site to see through it.",
+        "failed": "The camera would not start, so the points are drawn on a plain view.",
+        "denied": "The phone said no to its orientation sensor. Drag the view to look around.",
+        "tapFollow": "Tap Follow the phone to let the view turn with it.",
+        "noCompass": "No compass readings came in, so the view does not know which way is north. Drag it to look around."
+      },
+      "sensors": {
+        "start": "Start",
+        "stop": "Stop",
+        "offNote": "Switched off in your device settings.",
+        "noneNote": "This browser does not offer it.",
+        "deniedNote": "You said no, or the browser did. Change it in the browser's site settings.",
+        "state": {
+          "ready": "Ready",
+          "live": "Live",
+          "off": "Off",
+          "denied": "Not allowed",
+          "none": "Not on this device",
+          "waiting": "Starting"
+        },
+        "sensor": {
+          "title": "Sensor"
+        },
+        "gps": {
+          "title": "Position",
+          "ready": "Where you are, how fast and which way, from the phone's GPS. Asks for your location.",
+          "unknown": "speed unknown",
+          "still": "not moving",
+          "moving": "{mph} mph",
+          "toward": "{mph} mph toward {dir}",
+          "within": "within {ft} ft",
+          "up": "{ft} ft up",
+          "lost": "Lost the fix: {why}"
+        },
+        "motion": {
+          "title": "Motion",
+          "ready": "How hard the phone is being shaken or jolted, from its accelerometer and gyroscope.",
+          "none": "No motion sensor here.",
+          "still": "still",
+          "moving": "moving",
+          "shaking": "shaking",
+          "jolt": "hard jolt",
+          "turning": "turning {n}° a second",
+          "noReadings": "No motion readings came in. This device has no accelerometer the browser can read."
+        },
+        "sound": {
+          "title": "Sound level",
+          "ready": "How loud it is around you, from the microphone: wind, hail, a roar. Nothing is recorded.",
+          "live": "Relative to the microphone's loudest, not a calibrated sound meter. Nothing is recorded.",
+          "learning": "learning the room's quiet level…",
+          "above": "{n} dB above this room's quiet"
+        },
+        "light": {
+          "title": "Light",
+          "ready": "How bright it is, read from the back camera's picture. The picture stays on this phone.",
+          "live": "Brightness of the camera's picture, not a calibrated light meter. Nothing is recorded.",
+          "view": "What the camera sees",
+          "dark": "dark",
+          "dim": "dim",
+          "day": "daylight or indoor light",
+          "bright": "bright"
+        },
+        "battery": {
+          "title": "Battery",
+          "none": "This browser does not say (Safari and Firefox keep it private).",
+          "hm": "{h} h {m} min",
+          "full": "charging, full in {t}",
+          "charging": "charging",
+          "left": "about {t} left",
+          "on": "on battery"
+        },
+        "network": {
+          "title": "Connection",
+          "mbps": "about {n} Mbps",
+          "rtt": "{n} ms round trip",
+          "saver": "data saver on",
+          "online": "Online",
+          "offline": "Offline",
+          "noSpeed": "the browser gives no speed here",
+          "cached": "the app still works on what it last saw"
+        },
+        "clock": {
+          "title": "Time"
+        },
+        "wake": {
+          "title": "Screen",
+          "start": "Keep the screen on",
+          "stop": "Let it sleep",
+          "ready": "The screen sleeps as usual. Keep it on for a dashboard in the car.",
+          "live": "Stays on while this page is in front. It lets go when you switch away and takes hold again when you come back.",
+          "none": "This browser cannot hold the screen on.",
+          "on": "Kept on"
+        },
+        "torch": {
+          "title": "Flashlight",
+          "start": "Turn the light on",
+          "stop": "Turn it off",
+          "ready": "The light beside the camera, as a torch.",
+          "live": "On while this page is in front.",
+          "none": "No camera this page may use here.",
+          "iphone": "Safari on iPhone cannot switch the light on from a web page. Control Centre has it.",
+          "cannot": "This browser cannot switch this camera's light on.",
+          "on": "On"
+        },
+        "nfc": {
+          "title": "NFC",
+          "start": "Read a tag",
+          "ready": "Hold an NFC tag or sticker to the back of the phone, and its contents show here.",
+          "live": "Waiting for a tag: hold it to the back of the phone.",
+          "none": "Web NFC is in Chrome on Android phones only.",
+          "media": "{type}, {n} bytes",
+          "empty": "An empty tag",
+          "records": {
+            "one": "{n} record",
+            "other": "{n} records"
+          },
+          "serial": "serial {serial}",
+          "unreadable": "Unreadable",
+          "noNdef": "A tag was there, but it holds no NDEF data a page can read."
+        }
+      }
+    },
+    "zoo": {
+      "status": {
+        "shipped": "shipped",
+        "draft": "draft",
+        "idea": "idea"
+      },
+      "markup": "Markup",
+      "usedOn": "Used on:"
+    },
+    "conn": {
+      "live": "Live",
+      "stale": "Nothing new",
+      "unreachable": "{what} unreachable",
+      "stream": "Stream",
+      "offline": "Offline",
+      "connecting": "Connecting"
+    },
+    "macros": {
+      "label": "Macros",
+      "unset": "Unset",
+      "unsetLower": "unset",
+      "slotSetting": "Slot {n}: {what}. Tap or swipe to change it.",
+      "slotUnset": "Slot {n}, unset. Tap to set it.",
+      "doneLabel": "Done setting the macros",
+      "setLabel": "Set the macros",
+      "done": "Done",
+      "set": "Set"
+    },
+    "pad": {
+      "title": "Apps",
+      "none": "No apps to show here: this build has no list of them."
+    },
+    "close": "Close",
+    "deck": {
+      "more": "More",
+      "moreAria": "More: every option, in a drawer. Tap, or swipe up.",
+      "readMore": "+{n} more"
+    },
+    "tile": {
+      "sep": ": "
+    },
+    "notebook": {
+      "none": "Nothing is here yet.",
+      "pick": "Pick an entry to read it.",
+      "all": "All entries",
+      "reading": "Reading",
+      "failed": "That entry could not be read. {why}",
+      "again": "Try again",
+      "size": "{kb} KB",
+      "kind": {
+        "measured": "Measured",
+        "inferred": "Inferred",
+        "model": "Model output"
+      }
+    },
+    "telemetry": {
+      "label": "Telemetry",
+      "why": {
+        "dev": "dev",
+        "debug": "debug",
+        "experimental": "experimental"
+      },
+      "wait": "counting frames",
+      "fps": "{n} fps",
+      "ms": "{ms} ms a frame, worst {worst} ms",
+      "mem": "script memory {mb} MB",
+      "noMem": "memory: this browser does not say",
+      "device": ", device {gb} GB",
+      "cel": {
+        "one": "{n} character, {parts} parts, {shown} shown",
+        "other": "{n} characters, {parts} parts, {shown} shown"
+      }
+    },
+    "feedline": {
+      "catching": "Reconnecting to {what}: reading what was missed.",
+      "partial": "{what}: new ones arrive, but the earlier ones could not be read.",
+      "waits": "{what}: {n} new."
+    },
+    "feed": {
+      "what": "the feed",
+      "connecting": "Connecting to {what}.",
+      "live": "Live: {what}.",
+      "retrying": "The line to {what} dropped. Trying again.",
+      "offline": "Offline. {what} picks up when the connection is back.",
+      "new": "{n} new: show them",
+      "newOne": "1 new: show it",
+      "dropped": "{n} messages could not be read and were left out.",
+      "droppedOne": "1 message could not be read and was left out."
+    },
+    "link": {
+      "outside": "leaves this site for {host}"
+    },
+    "value": {
+      "cut": "(cut here: {shown} of {of} characters are shown)",
+      "yes": "yes",
+      "no": "no"
+    },
+    "source": {
+      "what": "the page's data",
+      "reading": "Reading {what}",
+      "slow": "Still reading {what}. It is taking longer than usual.",
+      "failed": "Could not read {what}: {why}.",
+      "failedOld": "Could not read {what}: {why}. What is shown is from before.",
+      "limited": "Too many requests just now. Reading {what} again in {n} s.",
+      "limitedOld": "Too many requests just now. What is shown is from before; reading {what} again in {n} s.",
+      "empty": "Nothing to show: {what} held no rows.",
+      "again": "Try again",
+      "members": "Seeing {what}",
+      "refused": "Your account may not see {what}.",
+      "why": {
+        "status": "the server answered {status}",
+        "notFound": "nothing is at that address (404)",
+        "network": "the network gave no answer",
+        "timeout": "no answer came in time",
+        "shape": "the answer was not data",
+        "list": "the answer was not the list this page reads",
+        "map": "the answer was not what this page reads",
+        "address": "the address is not one this page may read",
+        "missing": "the answer lacked something this page needs",
+        "none": "the answer held no rows, and this page needs some",
+        "limited": "the server kept answering that there were too many requests"
+      }
+    },
+    "paging": {
+      "row": "row",
+      "rows": "rows",
+      "label": "Pages of {unit}",
+      "previous": "Previous",
+      "next": "Next",
+      "of": "Page {page} of {pages}",
+      "jump": "Go to page",
+      "go": "Go",
+      "count": "{n} {unit} in all",
+      "failed": "This page could not be read: {why}.",
+      "again": "Try again",
+      "reading": "Reading the first page.",
+      "sortBy": "Sort by {col}",
+      "sortedUp": "{col}, low to high: press for high to low",
+      "sortedDown": "{col}, high to low: press for low to high",
+      "sortLabel": "Sort by",
+      "ownOrder": "The list's own order",
+      "lowFirst": "Low to high",
+      "highFirst": "High to low"
+    },
+    "kinds": {
+      "severity": "severity {n} of 3"
+    },
+    "jobSteps": {
+      "done": "done",
+      "now": "now",
+      "todo": "not yet",
+      "stopped": "stopped here",
+      "all": "Every step is done."
+    },
+    "timeline": {
+      "running": "running"
+    },
+    "project": {
+      "now": "Now",
+      "nothing": "Nothing is running.",
+      "last": "Last finished",
+      "failed": "failed:",
+      "far": "{n} of {of}",
+      "open": "Open {name}"
+    },
+    "bars": {
+      "noReading": "no reading",
+      "inAll": "{n} in all",
+      "also": "Also marked: {list}"
+    },
+    "note": {
+      "info": "Note",
+      "warn": "Warning",
+      "alert": "Alert"
+    },
+    "modelDiagram": {
+      "problem": "This model cannot be drawn from its description:",
+      "none": "There is no description to draw this model from."
+    },
+    "gallery": {
+      "open": "Open the picture: {what}",
+      "prev": "Previous",
+      "next": "Next",
+      "of": "{n} of {of}"
+    },
+    "pic": {
+      "none": "No picture yet"
+    },
+    "mdedit": {
+      "bold": "Bold",
+      "boldWord": "bold words",
+      "italic": "Italic",
+      "italicWord": "slanted words",
+      "heading": "Heading",
+      "list": "List",
+      "numbered": "Numbered list",
+      "link": "Link",
+      "linkWords": "the link's words",
+      "code": "Code",
+      "codeWord": "code",
+      "quote": "Quote",
+      "tools": "Format {label}",
+      "view": "Write or preview",
+      "write": "Write",
+      "preview": "Preview",
+      "nothing": "Nothing to preview yet.",
+      "left": "{n} characters left"
+    },
+    "geo": {
+      "said": "A map: {n} points. Drag to turn it, pinch or use the + and − buttons to zoom.",
+      "saidOne": "A map: one point. Drag to turn it, pinch or use the + and − buttons to zoom.",
+      "saidTrack": "A map: one track through {n} fixes. Drag to turn it, pinch or use the + and − buttons to zoom.",
+      "saidTracks": "A map: {tracks} tracks through {n} fixes. Drag to turn it, pinch or use the + and − buttons to zoom.",
+      "saidBoth": "A map: points ({n}) and tracks ({tracks}). Drag to turn it, pinch or use the + and − buttons to zoom.",
+      "listOne": "The one point, as a list",
+      "none": "Nothing here has a place to show on the map.",
+      "in": "Zoom in",
+      "out": "Zoom out",
+      "whole": "The whole Earth",
+      "open": "Open it",
+      "close": "Close",
+      "hint": "Drag to turn, pinch or + and − to zoom; press the map, then the wheel zooms too.",
+      "keys": "Arrows move, + and − zoom, 0 shows the whole Earth, Escape closes a point.",
+      "list": "The {n} points as a list",
+      "scale": "{label}, from {min} to {max} {unit}"
+    },
+    "plot": {
+      "band": "{v} ({lo} to {hi})",
+      "open": "Open {what}",
+      "none": "no reading",
+      "points": "points",
+      "marked": "marked",
+      "right": "right-hand scale",
+      "hint": "Move the pointer or a finger across the plot, or give it the focus and use the arrow keys, to read it.",
+      "hintDots": "Move the pointer or a finger over the dots, or give the plot the focus and use the arrow keys, to read one; press it, or Enter, to open its record.",
+      "hintDotsRead": "Move the pointer or a finger over the dots, or give the plot the focus and use the arrow keys, to read one.",
+      "also": "Also marked: {list}"
+    },
+    "graph": {
+      "said": "{n} nodes and {m} edges. Drag to move it or a node, pinch or use the + and − buttons to zoom, press a node for its links.",
+      "types": "Show or hide a type",
+      "find": "Find",
+      "fit": "The whole graph",
+      "links": "{n} links",
+      "hint": "Drag to move, pinch or + and − to zoom, drag a node to place it; press a node for its links.",
+      "keys": "Arrows move, + and − zoom, 0 fits the whole graph, Escape closes a node.",
+      "list": "The {n} nodes as a list"
+    },
+    "glossary": {
+      "toggle": "Explain words",
+      "count": {
+        "one": "{n} word explained on this page",
+        "other": "{n} words explained on this page"
+      },
+      "list": "Words explained on this page",
+      "none": "No word on this page has an explanation",
+      "more": "Read more",
+      "close": "Close",
+      "failed": "The explanations could not be read"
+    }
+  }
+}

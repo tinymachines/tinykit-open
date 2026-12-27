@@ -1,0 +1,26 @@
+TinyKit (@tinymachines/kit)
+Copyright 2026 tinymachines
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The kit carries, and keeps under their own terms:
+
+- IBM Plex Sans, Serif, Mono and Math, cut to the characters the kit draws (src/fonts/plex/).
+  Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex".
+  SIL Open Font License 1.1: src/fonts/plex/OFL.txt.
+- Map data from Natural Earth, simplified and packed (src/data/world-110m.json, src/data/geo/).
+  Public domain: https://www.naturalearthdata.com
+- Four icons (home, share, search, music in src/lib/icons.ts) after "Forge Line Interface Icons" by theforgesmith,
+  from SVG Repo, https://www.svgrepo.com. CC0 1.0.
+
+The kit does not carry these; an app installs them from the npm registry, each with its own licence file:
+
+- React and React DOM, Copyright (c) Meta Platforms, Inc. and affiliates. MIT.
+- Zustand, Copyright (c) 2019 Paul Henschel. MIT.
+- Marked, Copyright (c) 2018+, MarkedJS; Copyright (c) 2011-2018, Christopher Jeffrey. MIT.
+- Temml, Copyright (c) 2020 Ron Kok. MIT.
+- MapLibre GL JS, Copyright (c) 2023, MapLibre contributors. BSD-3-Clause. Optional: only an app that draws a street
+  map installs it.
+
+An app's build (dist/) holds code from those it uses and the fonts above. Whoever publishes a build keeps their notices
+with it.

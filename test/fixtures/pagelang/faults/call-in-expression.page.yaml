@@ -1,0 +1,13 @@
+page:
+  path: /f
+  title: A fixture
+  description: One fault, on a line the test names.
+data:
+  rows: { static: things, export: ROWS }
+state:
+  q: { type: text }
+  picked: { type: set }
+layout:
+  - when: "$state.q.constructor('alert(1)')()"
+    do:
+      - prose: Words.

@@ -1,0 +1,8 @@
+{
+  "// ": "app.ts as an app's Node-side tsconfig sees it (vite.config.ts -> app.config.ts -> the AppConfig type): no DOM. scripts/check.sh runs it.",
+  "compilerOptions": {
+    "target": "ES2023", "lib": ["ES2023"], "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "noEmit": true, "skipLibCheck": true, "jsx": "react-jsx", "types": ["node"]
+  },
+  "files": ["src/app.ts"]
+}

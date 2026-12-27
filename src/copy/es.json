@@ -1,0 +1,1533 @@
+{
+  "kit": {
+    "lang": {
+      "fell": "Esta página tiene textos que aún no están en {language}. Se muestran en inglés."
+    },
+    "patch": {
+      "out": "{name}: arrastra un cable desde aquí hasta una entrada, o toca aquí y luego una entrada",
+      "in": "{name}: conecta aquí un cable",
+      "hint": "Arrastra un cable de un sensor a una entrada, o toca un conector y luego el otro.",
+      "armedOut": "{name} en la mano: toca una entrada para conectarlo, o tócalo otra vez para soltarlo.",
+      "armedIn": "{name} elegida: toca el conector de un sensor para conectarlo.",
+      "cables": "Cables",
+      "cable": "{from} a {to}",
+      "unplug": "Desconectar",
+      "none": "Aún no hay cables."
+    },
+    "stepgrid": {
+      "cell": "{row}, paso {n}"
+    },
+    "feature": {
+      "none": "sin lectura",
+      "quiet": "calma {v}"
+    },
+    "teach": {
+      "hold": "Mantén pulsado mientras pasa: {name}",
+      "holding": "Enseñando {name}… suelta cuando pare",
+      "calibrate": "Mantén pulsado en calma",
+      "calibrating": "Aprendiendo la calma… suelta",
+      "count": "{n} momentos",
+      "noFeatures": "Elige al menos una medida para que el modelo la lea.",
+      "noYes": "Aún no hay momentos de «{name}» con esas medidas: mantén el botón mientras pasa.",
+      "noNo": "Solo se ha enseñado «{name}»: enseña también la calma, u otra cosa.",
+      "between": "{name} de {lo} a {hi}",
+      "over": "{name} por encima de {v}",
+      "under": "{name} por debajo de {v}",
+      "and": " y ",
+      "or": "; o cuando ",
+      "list": ", ",
+      "when": "Se activa para «{name}» cuando {rule}.",
+      "never": "Nunca se activa para «{name}»: nada de lo que lee lo distingue aún.",
+      "always": "Siempre se activa para «{name}»: nada de lo que lee distingue el resto aún.",
+      "up": "{name} sube ({w})",
+      "down": "{name} baja ({w})",
+      "weighs": "Se activa para «{name}» cuando la suma ponderada pasa de cero, apoyándose en {list}.",
+      "nearest": "Se activa para «{name}» cuando la mayoría de los {k} momentos más cercanos de {n} guardados eran «{name}», medido sobre {list}.",
+      "notCard": "Eso no es una tarjeta de modelo de sensores.",
+      "missing": "Esta página no tiene {list} para leer."
+    },
+    "rule": {
+      "none": "Aún no hay modelo: enseña y luego ajusta uno.",
+      "firing": "{name}: activo",
+      "quiet": "{name}: ahora no",
+      "count": "activado {n} veces",
+      "right": "Acierta {right} de los {n} momentos que se le enseñaron ({p} %)."
+    },
+    "spectrum": {
+      "label": "El espectro del sonido ahora: lo fuerte que suena cada tono, los graves a la izquierda"
+    },
+    "spectrogram": {
+      "label": "Los últimos segundos de sonido: el tiempo corre de izquierda a derecha, el tono de abajo arriba, y cuanto más fuerte un tono más intenso su color"
+    },
+    "roller": {
+      "label": "Rueda de controles",
+      "say": "{name}, {i} de {n}",
+      "sizeBack": "Texto al {p}%. Pulsa para volver al {to}%.",
+      "explainShort": "Explicar",
+      "on": "sí",
+      "off": "no",
+      "feel": {
+        "drum": "Tambor",
+        "drums": {
+          "big": "Grande",
+          "mid": "Medio",
+          "small": "Pequeño"
+        },
+        "snap": "Encaje",
+        "snaps": {
+          "soft": "Suave",
+          "firm": "Firme",
+          "hard": "Duro"
+        },
+        "hold": "Retención en cada parada",
+        "holds": {
+          "light": "Ligera",
+          "mid": "Media",
+          "strong": "Fuerte"
+        },
+        "travel": "Recorrido del pulgar",
+        "travels": {
+          "short": "Corto",
+          "mid": "Medio",
+          "long": "Largo"
+        },
+        "now": "Ahora: {step}° entre caras, un encaje de {snap} ms, retención {detent}, {pitch} px de recorrido por cara."
+      },
+      "face": {
+        "buttons": "Botones",
+        "help": "Ayuda",
+        "size": "Tamaño del texto",
+        "macros": "Apps"
+      }
+    },
+    "widgets": {
+      "kicker": "widgets",
+      "title": "Widgets",
+      "lede": "Cómo se comportan para ti los widgets de la app.",
+      "keptAccount": "Tus opciones se guardan en tu cuenta para esta app, y te siguen a tus otros dispositivos.",
+      "keptHere": "Tus opciones se guardan en este dispositivo. Si inicias sesión, se guardan en tu cuenta.",
+      "reset": "Volver a los ajustes iniciales",
+      "menu": {
+        "title": "El menú",
+        "look": "Cómo se ve el menú",
+        "looks": {
+          "flat": "Plano",
+          "roller": "Rueda"
+        },
+        "notes": {
+          "flat": "Los botones de la cabecera, uno junto a otro, como en todas las apps del kit.",
+          "roller": "Los botones de la cabecera en una rueda: gírala para el tamaño del texto, la ayuda de palabras y las apps."
+        },
+        "one": "El menú de esta app tiene un solo aspecto: los botones de la cabecera, uno junto a otro."
+      },
+      "roller": {
+        "title": "La rueda",
+        "note": "La rueda de la esquina de la cabecera. Cambia una opción y gírala: el cambio se nota al momento."
+      }
+    },
+    "header": {
+      "menu": "Menú",
+      "menuNew": "Menú, {n} nuevos",
+      "apps": "Apps del kit"
+    },
+    "mode": {
+      "auto": "Como este dispositivo",
+      "dark": "Oscuro",
+      "light": "Claro",
+      "device": "Dispositivo",
+      "own": "El tuyo",
+      "said": "Tema: {now}. Pulsa para {next}.",
+      "title": "{now}; pulsa para {next}"
+    },
+    "menu": {
+      "signin": "Entrar",
+      "signinWhy": "para guardar lo que haces",
+      "doors": "Puertas",
+      "pages": {
+        "one": "{n} página",
+        "other": "{n} páginas"
+      },
+      "open": "{open} de {n} abiertas",
+      "textSize": "Tamaño del texto",
+      "smaller": "Texto más pequeño",
+      "larger": "Texto más grande",
+      "textAt": "Texto al {p}%",
+      "theme": "El tema elegido es {mode}",
+      "themePair": "El tema elegido es {mode} {pair}",
+      "lightOrDark": "Claro u oscuro",
+      "colours": "Colores",
+      "share": "Compartir esta página",
+      "language": "El idioma es {lang}",
+      "languageLabel": "Idioma"
+    },
+    "notHere": {
+      "kicker": "no está aquí",
+      "title": "No está aquí",
+      "lede": "No hay ninguna página en {path}. Empieza por la página de inicio: {line}",
+      "home": "Inicio"
+    },
+    "vignette": {
+      "kicker": "un enlace compartido",
+      "opening": "Abriendo la página compartida",
+      "openingLede": "Preguntando a qué página lleva este enlace.",
+      "goneTitle": "Este enlace compartido ha terminado",
+      "goneLede": "Se retiró, o se hizo para durar hasta una fecha que ya pasó. Empieza por la página de inicio: {line}",
+      "noneTitle": "No es un enlace de este sitio",
+      "noneLede": "No se compartió ninguna página de aquí en {path}. Empieza por la página de inicio: {line}",
+      "awayTitle": "Este enlace compartido no se puede abrir ahora",
+      "awayLede": "El servicio que sabe a qué página lleva no respondió. Inténtalo de nuevo en un momento, o empieza por la página de inicio.",
+      "again": "Intentar de nuevo"
+    },
+    "read": {
+      "label": "Leer esta página en voz alta",
+      "group": "Leer en voz alta",
+      "pause": "Pausa",
+      "goOn": "Seguir",
+      "stop": "Parar",
+      "howFast": "Qué tan rápido",
+      "slower": "Más lento",
+      "usual": "Normal",
+      "faster": "Más rápido",
+      "nothing": "Aquí no hay nada que leer.",
+      "cannot": "Este navegador no puede leer en voz alta."
+    },
+    "theme": {
+      "kicker": "temas",
+      "title": "Temas",
+      "lede": "Cómo se ve {name} en este dispositivo: sus colores, el tamaño del texto y la fuente en la que lees.",
+      "keptAccount": "Tu elección se guarda aquí y en tu cuenta, así que tus otros dispositivos y todas las apps de tu cuenta la siguen.",
+      "keptBrowser": "Tu elección se guarda en este navegador; entra para llevarla a tus otros dispositivos y a tus otras apps.",
+      "damaged": "Ese enlace de tema está dañado, así que no cambió nada.",
+      "full": "Tienes {max} temas propios, el máximo que se guarda. Quita uno primero.",
+      "kept": "Guardado: {name}.",
+      "saved": "Guardado: {name}.",
+      "removed": "Quitado.",
+      "myName": "Mi {name}",
+      "auto": "Como mi dispositivo",
+      "shared": {
+        "title": "Un tema compartido: {name}",
+        "showing": "Se está mostrando ahora. Guárdalo para agregarlo a tus temas.",
+        "faint": "Se está mostrando ahora, pero parte de su texto es demasiado tenue para leerse, así que no se puede guardar. Mira las combinaciones abajo.",
+        "keep": "Guardarlo",
+        "drop": "No, gracias"
+      },
+      "pick": "Elige un tema",
+      "buildFrom": "Crear un tema a partir de este",
+      "shareThis": "Compartir este tema",
+      "share": "Compartir",
+      "shareName": "{theme}, un tema de {app}",
+      "size": {
+        "title": "Tamaño del texto",
+        "lede": "Todo crece a la vez: el texto, los botones y las gráficas. Gira el dial, o enfócalo y usa las flechas del teclado.",
+        "reset": "Volver al 100%"
+      },
+      "font": {
+        "title": "Fuente de lectura",
+        "serif": "Con serifa",
+        "sans": "Sin serifa",
+        "sample": "Los párrafos usan esta fuente. Los títulos, las etiquetas y los botones conservan la suya."
+      },
+      "yours": "Tus temas",
+      "edit": "Editar",
+      "remove": "Mantén para quitar",
+      "build": {
+        "title": "Crear un tema",
+        "lede": "Toda la página muestra tu tema mientras lo haces. No se guarda nada hasta que lo guardes.",
+        "name": "Nombre",
+        "more": "Más colores",
+        "saveChanges": "Guardar cambios",
+        "save": "Guardar tema",
+        "discard": "Descartar"
+      },
+      "faint": {
+        "one": "{n} combinación es demasiado tenue para leerse. Corrígela para guardar.",
+        "other": "{n} combinaciones son demasiado tenues para leerse. Corrígelas para guardar."
+      },
+      "allReadable": "Todas las combinaciones se leen bien.",
+      "passes": "Pasa",
+      "tooFaint": "Muy tenue",
+      "ratio": "{ratio} : 1, necesita {need}",
+      "colourOf": "Color de {label}",
+      "hexOf": "{label}, como código hexadecimal",
+      "edge": {
+        "colour": "Color de la cresta o de la línea",
+        "label": "Borde del pie",
+        "what": "donde la página se junta con el pie",
+        "wave": "Una ola, con cresta",
+        "lineColour": "Una línea recta, de un color",
+        "line": "Una línea recta, sencilla",
+        "none": "Sin línea"
+      },
+      "names": {
+        "paper": "Papel",
+        "night": "Noche",
+        "bold-light": "Claro intenso",
+        "bold-dark": "Oscuro intenso",
+        "cyan": "Cian",
+        "cyan-paper": "Papel cian",
+        "nightlime": "Noche y lima",
+        "ember": "Brasa",
+        "astro": "Negro y amarillo",
+        "datasheet": "Hoja de datos",
+        "instrument": "Instrumento",
+        "warm-paper": "Crema",
+        "warm-night": "Noche cálida"
+      },
+      "tokens": {
+        "ground": {
+          "label": "Página",
+          "what": "la página detrás de todo"
+        },
+        "sheet": {
+          "label": "Paneles",
+          "what": "paneles, tarjetas, la cabecera y el menú"
+        },
+        "ink": {
+          "label": "Texto",
+          "what": "títulos, etiquetas y botones"
+        },
+        "mute": {
+          "label": "Texto suave",
+          "what": "etiquetas pequeñas, fechas y notas"
+        },
+        "brand": {
+          "label": "Marca",
+          "what": "el nombre en la cabecera, el botón del menú, los enlaces del menú"
+        },
+        "brandBg": {
+          "label": "Pie",
+          "what": "el pie de página y su borde"
+        },
+        "onInk": {
+          "label": "Texto del pie",
+          "what": "el texto del pie de página"
+        },
+        "line": {
+          "label": "Líneas",
+          "what": "bordes y separadores"
+        },
+        "ink2": {
+          "label": "Texto principal",
+          "what": "los párrafos"
+        },
+        "tint": {
+          "label": "Resaltado",
+          "what": "avisos y el fondo bajo un botón señalado"
+        },
+        "onInkMute": {
+          "label": "Texto suave del pie",
+          "what": "la línea de versión en el pie"
+        },
+        "alert": {
+          "label": "Aviso",
+          "what": "los mensajes de error"
+        },
+        "mapSea": {
+          "label": "Mar del mapa",
+          "what": "el agua en los mapas"
+        },
+        "mapLand": {
+          "label": "Tierra del mapa",
+          "what": "la tierra en los mapas"
+        },
+        "mapLine": {
+          "label": "Costa del mapa",
+          "what": "las costas en los mapas"
+        }
+      },
+      "checks": {
+        "inkSheet": "Texto sobre paneles",
+        "inkGround": "Texto sobre la página",
+        "ink2Sheet": "Texto principal sobre paneles",
+        "muteSheet": "Texto suave sobre paneles",
+        "muteGround": "Texto suave sobre la página",
+        "ink2Tint": "Texto principal sobre un resaltado",
+        "inkTint": "Texto sobre un resaltado",
+        "inkSolid": "Texto sobre un botón sólido",
+        "linkSheet": "Un enlace sobre los paneles",
+        "linkGround": "Un enlace sobre la página",
+        "brandSheet": "Marca sobre paneles",
+        "brandGround": "Marca sobre la página",
+        "menuInk": "Texto en el menú",
+        "menuQuiet": "Texto suave en el menú",
+        "menuMark": "La marca del menú que indica dónde estás",
+        "footerText": "Texto del pie sobre el pie",
+        "footerQuiet": "Texto suave del pie sobre el pie",
+        "alertSheet": "Avisos sobre paneles",
+        "alertGround": "Avisos sobre la página",
+        "chartBlue": "Azul de gráfico sobre paneles",
+        "chartOchre": "Ocre de gráfico sobre paneles",
+        "chartTeal": "Verde azulado de gráfico sobre paneles (y el anillo de foco)",
+        "markBody": "La marca bio en el pie de página",
+        "markDot": "El punto de la marca bio en el pie de página"
+      }
+    },
+    "app": {
+      "kicker": "esta app",
+      "title": "Esta app",
+      "lede": "{name} en este dispositivo: si está instalada, qué versión se está ejecutando, qué guarda para usarse sin conexión y qué funciones de app admite este navegador.",
+      "installed": {
+        "title": "Instalada",
+        "yes": "Sí. Estás usando la app instalada.",
+        "no": "No en esta ventana. Estás usando {name} en el navegador."
+      },
+      "version": {
+        "title": "Versión",
+        "running": "en uso",
+        "built": "compilada",
+        "offline": "copia sin conexión",
+        "offlineFiles": "{version} · {n} archivos",
+        "starting": "empezando…",
+        "noCopy": "ninguna: este navegador no guarda una",
+        "update": "actualización",
+        "waiting": "hay una versión nueva esperando",
+        "noneWaiting": "ninguna esperando",
+        "reload": "Recargar con la versión nueva"
+      },
+      "check": {
+        "label": "Buscar una versión nueva",
+        "working": "Buscando",
+        "ready": "Hay una versión nueva lista.",
+        "newest": "Esta es la versión más reciente."
+      },
+      "kept": {
+        "title": "Guardado en este dispositivo",
+        "files": "archivos de la app",
+        "space": "espacio usado",
+        "spaceOf": "{used} de los {quota} que permite el navegador",
+        "spaceUnknown": "el navegador no lo dice",
+        "forGood": "guardado para siempre",
+        "persisted": "sí: el navegador no lo borrará",
+        "notPersisted": "no: el navegador puede borrarlo si falta espacio",
+        "refresh": "actualización en segundo plano",
+        "on": "activada",
+        "off": "desactivada",
+        "shared": "compartido con la app",
+        "inbox": "{n} en la bandeja"
+      },
+      "asking": "Preguntando al navegador",
+      "keep": {
+        "label": "Guardar los datos de la app",
+        "yes": "El navegador guardará los datos de la app.",
+        "no": "El navegador dijo que no. Instalar la app suele cambiar su respuesta."
+      },
+      "refresh": {
+        "label": "Actualizar {noun} ahora",
+        "working": "Actualizando",
+        "noAnswer": "El worker de la app no respondió.",
+        "done": {
+          "one": "Se actualizó {n} {thing}.",
+          "other": "Se actualizaron {n} {thing}."
+        },
+        "doneFiles": {
+          "one": "Se actualizó {n} archivo.",
+          "other": "Se actualizaron {n} archivos."
+        },
+        "turnOn": "Activar la actualización en segundo plano",
+        "on": "La actualización en segundo plano está activada.",
+        "unsupported": "Este navegador no tiene actualización en segundo plano.",
+        "notAllowed": "El navegador no lo ha permitido. Chrome lo permite para las apps instaladas que usas seguido."
+      },
+      "badge": {
+        "label": "Probar el globo del ícono",
+        "working": "Poniéndolo",
+        "look": "Mira el ícono de la app. El globo se quita en 10 segundos."
+      },
+      "feats": "Qué admite este navegador",
+      "yes": "Sí",
+      "no": "No",
+      "feat": {
+        "offline": {
+          "name": "Funciona sin conexión",
+          "what": "la app se guarda en este dispositivo",
+          "withData": "la app y {noun} se guardan en este dispositivo"
+        },
+        "share": {
+          "name": "Menú de compartir",
+          "what": "el botón Compartir abre el menú de compartir de tu propio teléfono"
+        },
+        "badge": {
+          "name": "Globo en el ícono",
+          "what": "un número en el ícono de la app instalada"
+        },
+        "notify": {
+          "name": "Notificaciones",
+          "what": "avisos de la app, una vez que los permitas"
+        },
+        "push": {
+          "name": "Push",
+          "what": "avisos que llegan con la app cerrada (llegan con las alertas)"
+        },
+        "refresh": {
+          "name": "Actualización en segundo plano",
+          "what": "los datos de la app se actualizan con la app cerrada (Chrome instalado)",
+          "withData": "{noun} se actualizan con la app cerrada (Chrome instalado)"
+        },
+        "send": {
+          "name": "Envío en segundo plano",
+          "what": "el trabajo guardado sin conexión se envía cuando vuelve la conexión (nada lo usa todavía)"
+        },
+        "files": {
+          "name": "Abrir archivos",
+          "what": "abre archivos de datos con {name} desde tu computadora",
+          "withPage": "abre archivos de datos con {name} desde tu computadora: se abren en Archivos"
+        },
+        "wake": {
+          "name": "Pantalla encendida",
+          "what": "un quiosco o una página en vivo puede mantener la pantalla encendida (llega con la página de sensores)"
+        },
+        "storage": {
+          "name": "Almacenamiento duradero",
+          "what": "el navegador no borrará lo que guarda la app"
+        },
+        "gpu": {
+          "name": "Tarjeta gráfica",
+          "what": "WebGPU, para los modelos del laboratorio"
+        }
+      },
+      "install": {
+        "done": "Instalada. La app abre sin conexión con los últimos datos que vio.",
+        "home": "Agrégala a tu pantalla de inicio",
+        "ios": {
+          "shareBefore": "Toca ",
+          "share": "Compartir",
+          "shareAfter": " en la barra de Safari.",
+          "addBefore": "Desplázate hacia abajo y toca ",
+          "add": "Agregar a inicio",
+          "addAfter": ".",
+          "confirmBefore": "Toca ",
+          "confirm": "Agregar",
+          "confirmAfter": ".",
+          "note": "Instalada, la app funciona sin conexión y Safari no borrará sus datos."
+        },
+        "safari": {
+          "title": "Ábrela en Safari para instalarla",
+          "lede": "Safari es el único navegador de iOS que puede agregar una app a la pantalla de inicio.",
+          "copy": "Copiar el enlace de esta página"
+        },
+        "title": "Instalar la app",
+        "lede": "Abre sin conexión con los últimos datos que vio, y se actualiza sola cuando hay conexión.",
+        "button": "Instalar",
+        "other": "Usa el menú o las opciones de compartir de tu navegador; así la app funciona sin conexión."
+      },
+      "update": {
+        "ready": "Hay una versión nueva de {name} lista.",
+        "reload": "Recargar"
+      }
+    },
+    "files": {
+      "kicker": "tus archivos",
+      "title": "Tus archivos",
+      "lede": {
+        "unsupported": "Este navegador no puede guardar archivos para la app. Un Safari, Chrome, Firefox o Edge actual sí puede.",
+        "account": "Se guardan en este dispositivo y en tu cuenta, así que los tienes en cada dispositivo donde entres. Solo {app} puede verlos.",
+        "deviceBefore": "Se guardan en este dispositivo.",
+        "signIn": "Entra",
+        "deviceAfter": "y se suman a tu cuenta, así que los tienes en cada dispositivo donde entres.",
+        "only": "Se guardan en este dispositivo, solo para {app}."
+      },
+      "state": {
+        "kept": "En tu cuenta",
+        "waiting": "Esperando para enviar",
+        "sending": "Enviando",
+        "device": "En este dispositivo",
+        "sendingAt": "Enviando {p}%"
+      },
+      "changed": "cambiado",
+      "newName": "Nombre nuevo",
+      "rename": "Cambiar nombre",
+      "cancel": "Cancelar",
+      "download": "Descargar",
+      "downloading": "Obteniendo el archivo",
+      "holdDelete": "Mantén presionado para borrar",
+      "pick": {
+        "kept": "Guardado",
+        "keeping": "Guardándolo en este dispositivo",
+        "sending": "Enviándolo a tu cuenta",
+        "waiting": "Guardado en este dispositivo, esperando para enviar"
+      },
+      "add": "Agregar archivos",
+      "used": "{used} de {limit} usados",
+      "syncing": "sincronizando",
+      "space": "Espacio usado",
+      "sharedHere": {
+        "one": "Ya está aquí un archivo compartido con {app} desde otra app.",
+        "other": "Ya están aquí {n} archivos compartidos con {app} desde otra app."
+      },
+      "send": {
+        "title": "Enviar a tu cuenta",
+        "always": "Siempre",
+        "wifi": "Solo con Wi-Fi",
+        "hold": "Cuando yo diga",
+        "noWifi": "Este navegador no dice si está en Wi-Fi, así que esa opción no se ofrece aquí.",
+        "heldHold": "Los archivos se quedan en este dispositivo hasta que pulses Enviar ahora.",
+        "heldSome": "Algunos archivos se quedan en este dispositivo por ahora.",
+        "heldWifi": "Sin Wi-Fi, así que los archivos se quedan en este dispositivo por ahora.",
+        "counts": "Esperando envío: {n}. Por traer: {g}.",
+        "now": "Enviar ahora",
+        "sending": "Enviando"
+      },
+      "tryNow": "Intentar ahora",
+      "syncingNow": "Sincronizando",
+      "empty": {
+        "title": "Nada todavía",
+        "body": "Agrega un archivo arriba. Se queda aquí cuando cierras la app."
+      },
+      "shelf": {
+        "heading": "Guardado en este dispositivo",
+        "closed": "Este navegador no deja que este sitio guarde nada en este dispositivo.",
+        "count": "{n} {unit}, {size}.",
+        "hidden": {
+          "one": "{n} guardado aquí con otra cuenta está oculto hasta que esa cuenta entre.",
+          "other": "{n} guardados aquí con otra cuenta están ocultos hasta que esa cuenta entre."
+        },
+        "using": "Usando {mine} de los {quota} que permite este navegador.",
+        "persisted": "Este navegador aceptó guardarlos.",
+        "mayClear": "Este navegador puede borrarlos si se queda sin espacio. Para estar seguro, guárdalo todo en un solo archivo.",
+        "mayClearIos": "Este navegador puede borrarlos si se queda sin espacio, o tras siete días sin usarse en Safari si {app} no está en la pantalla de inicio. Para estar seguro, guárdalo todo en un solo archivo.",
+        "anyone": "Cualquiera que use este navegador puede leer lo que se guarda aquí.",
+        "find": "Buscar en lo guardado",
+        "matched": "{n} de {all} {unit} guardados.",
+        "noMatch": "Ningún {unit} guardado tiene “{q}” en {where}.",
+        "filterWhat": "su título o la línea de abajo",
+        "kept": "Guardado",
+        "keptEnd": ".",
+        "holdDelete": "Mantén presionado para borrar de este dispositivo",
+        "keep": "Conservarlo",
+        "deleteLabel": "Borrar {title}",
+        "delete": "Borrar",
+        "holdDeleteAll": {
+          "one": "Mantén presionado para borrar {n}",
+          "other": "Mantén presionado para borrar los {n}"
+        },
+        "backup": "Copia de seguridad.",
+        "backupNote": "Un archivo con todo lo guardado aquí, para tenerlo en un lugar seguro o restaurarlo en otro navegador. Se queda en tu dispositivo; no se envía nada.",
+        "save": "Guardar una copia de seguridad",
+        "saving": "Haciendo la copia de seguridad",
+        "restore": "Restaurar desde una copia de seguridad",
+        "deleted": "Borrado de este dispositivo.",
+        "cleared": "Listo. Ya no hay nada guardado en este dispositivo.",
+        "saved": "La copia de seguridad se guardó como {file}.",
+        "alreadyHere": {
+          "one": "{n} ya estaba aquí",
+          "other": "{n} ya estaban aquí"
+        },
+        "restored": {
+          "one": "Se restauró {n} {unit} de la copia de seguridad.",
+          "other": "Se restauraron {n} {unit} de la copia de seguridad."
+        },
+        "restoredAnd": {
+          "one": "Se restauró {n} {unit} de la copia de seguridad; {here}.",
+          "other": "Se restauraron {n} {unit} de la copia de seguridad; {here}."
+        },
+        "nothingNew": "Nada nuevo: {here}.",
+        "nothingIn": "No hay nada que restaurar en {file}.",
+        "refused": {
+          "one": "{n} rechazado: su contenido no coincide con el hash que lleva, así que el archivo se dañó en el camino.",
+          "other": "{n} rechazados: su contenido no coincide con los hashes que llevan, así que el archivo se dañó en el camino."
+        },
+        "unreadable": {
+          "one": "{n} no se pudo leer: no está completo, o no es un registro que guarde este sitio.",
+          "other": "{n} no se pudieron leer: no están completos, o no son registros que guarde este sitio."
+        }
+      }
+    },
+    "share": {
+      "button": "Compartir",
+      "title": "Compartir",
+      "close": "Cerrar",
+      "noMenu": "Este navegador no quiso abrir su menú Compartir. Copia el enlace.",
+      "linkCopied": "Enlace copiado",
+      "selectLink": "Selecciona el enlace de abajo y cópialo",
+      "making": "Creando el enlace",
+      "moreWays": "Más formas de compartir",
+      "tapAgain": "El enlace está listo. Toca otra vez para enviarlo.",
+      "pictureCopied": "Imagen copiada",
+      "noCopyPicture": "Este navegador no quiso copiar la imagen. Guárdala.",
+      "notServer": "Ese no es un nombre de servidor. Se ve así: mastodon.social",
+      "cardAlt": "La imagen que muestra este enlace: {name}",
+      "withPicture": "Compartir con imagen…",
+      "native": "Compartir…",
+      "copyLink": "Copiar enlace",
+      "copyPicture": "Copiar imagen",
+      "savePicture": "Guardar imagen",
+      "world": {
+        "sending": "Compartiendo en World…",
+        "done": "Compartido en World",
+        "button": "Compartir en World",
+        "note": "En la estación de esta app en World, a tu nombre."
+      },
+      "sendTo": "Enviar a",
+      "mastodon": {
+        "server": "Tu servidor de Mastodon",
+        "go": "Compartir ahí",
+        "change": "Cambiar servidor de Mastodon"
+      },
+      "qr": {
+        "hide": "Ocultar código QR",
+        "show": "Código QR",
+        "label": "Código QR de {url}",
+        "caption": "Apunta la cámara de otro teléfono hacia él."
+      },
+      "link": "El enlace",
+      "yourFiles": "Tus archivos",
+      "files": "Archivos",
+      "kicker": "compartido con {app}",
+      "heading": "Compartido con {app}",
+      "lede": "Lo que compartiste con {app} desde otras apps, con el menú Compartir de tu teléfono.",
+      "toFilesBefore": "Los enlaces y las palabras se quedan en este dispositivo. Los archivos van a",
+      "toFilesAfter": ", que tu cuenta guarda cuando entras.",
+      "local": "Se queda en este dispositivo. Nada de aquí se envía a ningún lado.",
+      "added": "Agregado: {what}",
+      "addedFiles": {
+        "one": "{n} archivo, guardado en {where}",
+        "other": "{n} archivos, guardados en {where}"
+      },
+      "keeping": {
+        "one": "Guardándolo en Tus archivos",
+        "other": "Guardándolos en Tus archivos"
+      },
+      "openIn": {
+        "one": "Abrirlo en Tus archivos",
+        "other": "Abrirlos en Tus archivos"
+      },
+      "empty": {
+        "title": "Nada todavía",
+        "before": "Instala la app y luego elige",
+        "after": "en el menú Compartir de cualquier app. El enlace o el texto llega aquí."
+      },
+      "filesIn": {
+        "one": "{n} archivo, en {where}",
+        "other": "{n} archivos, en {where}"
+      },
+      "remove": "Quitar",
+      "removeAll": "Quitar todo"
+    },
+    "sensors": {
+      "shortcuts": "Atajos",
+      "done": "Listo",
+      "edit": "Editar",
+      "yours": "Tus atajos",
+      "none": "No hay atajos. Toca Editar para elegir algunos.",
+      "pickAccount": "Elige hasta {n}. Se guardan en tu cuenta.",
+      "pickDevice": "Elige hasta {n}. Se guardan en este dispositivo.",
+      "kicker": "sensores",
+      "title": "Sensores",
+      "lede": "Todo lo que este teléfono puede percibir y que una página web puede leer, en vivo. No se pide nada hasta que tocas Iniciar, y nada se graba ni se envía: son las lecturas de tu propio teléfono, no los datos del lago.",
+      "alerts": "Alertas",
+      "notifying": "Notificaciones: activadas",
+      "notify": "Avísame en segundo plano",
+      "noAlerts": "Ninguna. Las alertas salen de los sensores de abajo: batería baja, sin conexión, una posición imprecisa, un sonido fuerte, un golpe brusco.",
+      "serious": "▲ Grave",
+      "warning": "● Aviso",
+      "alertTitle": "{title}.",
+      "blocked": "Las notificaciones están bloqueadas para este sitio; las alertas solo se muestran aquí.",
+      "live": "En vivo",
+      "tickerEmpty": "Inicia un sensor abajo y sus lecturas pasan por aquí",
+      "offLocation": "La ubicación está desactivada en los ajustes de tu dispositivo (Cuenta).",
+      "offMicrophone": "El micrófono está desactivado en los ajustes de tu dispositivo (Cuenta).",
+      "offCamera": "La cámara está desactivada en los ajustes de tu dispositivo (Cuenta).",
+      "offWake": "Mantener la pantalla encendida está desactivado en los ajustes de tu dispositivo (Cuenta).",
+      "heading": "Rumbo",
+      "tilt": "Inclinación",
+      "turning": "Giro",
+      "push": "Empuje",
+      "cannot": "Lo que una página web no puede leer",
+      "cannotBody": "Los teléfonos llevan más sensores de los que los navegadores dejan leer a una página. Estos siguen fuera de alcance por ahora: la presión del aire (el barómetro), la temperatura, la humedad y el contador de pasos. Un sensor de luz y el magnetómetro sin procesar solo están detrás de un ajuste de Chrome. Por eso el mosaico de luz lee la imagen de la cámara."
+    },
+    "scan": {
+      "noName": "sin nombre",
+      "copy": "Copiar",
+      "copied": "Copiado.",
+      "noCopy": "Este navegador no quiso copiar. Selecciona el texto y cópialo.",
+      "linkTo": "Un enlace a ",
+      "pretends": "Este enlace lleva un nombre o una contraseña antes del host, una forma en que los enlaces fingen ir a otro sitio. Va a {host}.",
+      "open": "Abrir {host}",
+      "wifi": "Una red Wi-Fi",
+      "network": "Red",
+      "unnamed": "(sin nombre)",
+      "hidden": ", oculta",
+      "password": "Contraseña",
+      "none": "ninguna",
+      "security": "Seguridad",
+      "join": "Una página web no puede conectarse a una red por ti. En los ajustes de Wi-Fi del teléfono, elige {name} y pega la contraseña.",
+      "joinIt": "Una página web no puede conectarse a una red por ti. En los ajustes de Wi-Fi del teléfono, elige la red y pega la contraseña.",
+      "copyPassword": "Copiar la contraseña",
+      "email": "Una dirección de correo",
+      "writeTo": "Escribir a {to}",
+      "phone": "Un número de teléfono",
+      "call": "Llamar a {number}",
+      "sms": "Un mensaje de texto para enviar",
+      "text": "Enviar un mensaje a {number}",
+      "place": "Un lugar",
+      "map": "Abrir en un mapa",
+      "contact": "Un contacto: {name}",
+      "plain": "Texto",
+      "cameraOff": "La cámara está desactivada en los ajustes de tu dispositivo (Cuenta). Una foto de un código igual se lee.",
+      "kicker": "escanear",
+      "title": "Escanea un código",
+      "lede": "Apunta la cámara a un código QR, o elige una foto o una captura de pantalla de uno. Se lee en este teléfono; nada se envía. Ves lo que contiene antes de que se abra nada.",
+      "another": "Escanear otro",
+      "lately": "Recientes",
+      "kept": {
+        "one": "Se guarda solo en este dispositivo, {n} como máximo.",
+        "other": "Se guardan solo en este dispositivo, los últimos {n}."
+      },
+      "forget": "Olvidar estos"
+    },
+    "look": {
+      "noneToday": "ninguno hoy",
+      "noGeo": "Este navegador no puede decir dónde está.",
+      "asking": "Preguntando dónde estás…",
+      "refused": "Se negó la ubicación, así que no se puede situar el cielo. Permite la ubicación para este sitio para verlo.",
+      "noPosition": "No llegó ninguna posición ({why}).",
+      "sun": "Sol",
+      "moonLabel": "Luna, {phase}",
+      "northStar": "Estrella Polar",
+      "cameraOff": "La cámara está desactivada en los ajustes de tu dispositivo (Cuenta), así que el cielo se dibuja sobre una vista lisa.",
+      "below": "{az}° ({compass}), {alt}° bajo el horizonte",
+      "up": "{az}° ({compass}), {alt}° sobre el horizonte",
+      "kicker": "mira el cielo",
+      "title": "Mira el cielo",
+      "lede": "Levanta el teléfono y mira el cielo dibujado sobre el mundo: dónde está el sol y el camino que recorre hoy, la luna en su fase, la Estrella Polar, incluso cuando están bajo el horizonte o detrás de una nube. Calculado en este teléfono a partir de la hora y de dónde estás; nada se envía.",
+      "where": "El cielo depende de dónde estás. {name} se lo pregunta al teléfono una vez, y lo guarda solo en esta página.",
+      "useHere": "Usar dónde estoy",
+      "locationOff": "La ubicación está desactivada en los ajustes de tu dispositivo (Cuenta), así que no se puede situar el cielo. La vista igual muestra los puntos cardinales.",
+      "sky": "Tu cielo ahora",
+      "riseSet": "Amanecer, atardecer",
+      "times": "{rise}, {set}",
+      "moon": "Luna",
+      "moonRow": "{pos}; {phase}, iluminada al {lit}%, a {miles} millas",
+      "you": "Tú",
+      "youRow": "{lat}, {lon}, con un margen de {within}",
+      "align": "Los teléfonos encuentran el norte con un imán, que puede desviarse diez grados o más. Para corregirlo, apunta el centro de la vista al sol (a través de la cámara; nunca mires directo al sol) y luego pulsa:",
+      "aligned": "El sol está en el centro",
+      "accuracy": "El sol se sitúa con precisión de una centésima de grado y la luna de un grado más o menos; la brújula del teléfono es la parte imprecisa. Arrastrar la vista de lado la ajusta.",
+      "measure": "Medir",
+      "measureLede": "Una cinta métrica a través de la cámara, en RA de verdad: el teléfono encuentra el piso o la mesa, y tú tocas cada extremo."
+    },
+    "wait": {
+      "looking": "Buscando {what}.",
+      "failedRead": "No se pudo leer {what}: {why}.",
+      "failed": "No se pudo {verb} {what}: {why}.",
+      "failedLead": "{lead}: {why}.",
+      "staleBefore": "Mostrando lo que se leyó ",
+      "staleAfter": "; la última lectura falló: {why}.",
+      "readBefore": "Leído ",
+      "readAfter": ".",
+      "refreshing": "Actualizando",
+      "reloading": "Cargando la página de nuevo",
+      "letGo": "Suelta para actualizar",
+      "pull": "Desliza hacia abajo para actualizar"
+    },
+    "ago": {
+      "now": "ahora mismo",
+      "min": "hace {n} min",
+      "hour": {
+        "one": "hace {n} hora",
+        "other": "hace {n} horas"
+      },
+      "day": {
+        "one": "hace {n} día",
+        "other": "hace {n} días"
+      },
+      "month": {
+        "one": "hace {n} mes",
+        "other": "hace {n} meses"
+      },
+      "year": {
+        "one": "hace {n} año",
+        "other": "hace {n} años"
+      }
+    },
+    "units": {
+      "none": "ninguno",
+      "days": {
+        "one": "{n} día",
+        "other": "{n} días"
+      }
+    },
+    "chip": {
+      "opensIn": "Se abre en {name}",
+      "family": "{name}, su tono en la familia"
+    },
+    "w": {
+      "abbr": {
+        "n": "N",
+        "nne": "NNE",
+        "ne": "NE",
+        "ene": "ENE",
+        "e": "E",
+        "ese": "ESE",
+        "se": "SE",
+        "sse": "SSE",
+        "s": "S",
+        "ssw": "SSO",
+        "sw": "SO",
+        "wsw": "OSO",
+        "w": "O",
+        "wnw": "ONO",
+        "nw": "NO",
+        "nnw": "NNO"
+      },
+      "dir": {
+        "n": "norte",
+        "nne": "nornoreste",
+        "ne": "noreste",
+        "ene": "estenoreste",
+        "e": "este",
+        "ese": "estesureste",
+        "se": "sureste",
+        "sse": "sursureste",
+        "s": "sur",
+        "ssw": "sursuroeste",
+        "sw": "suroeste",
+        "wsw": "oestesuroeste",
+        "w": "oeste",
+        "wnw": "oestenoroeste",
+        "nw": "noroeste",
+        "nnw": "nornoroeste"
+      },
+      "compass": {
+        "label": "Rumbo",
+        "ask": "Usar la brújula del teléfono",
+        "tap": "Toca el botón para seguir al teléfono. Mientras tanto, arrastra la aguja.",
+        "none": "Aquí no hay brújula. Arrastra la aguja, o usa las flechas del teclado, para elegir una dirección.",
+        "denied": "El teléfono no dejó usar la brújula. Arrastra la aguja en su lugar.",
+        "live": "Siguiendo la brújula del teléfono. Sostenlo en horizontal.",
+        "noReading": "Este dispositivo no da lecturas de brújula. Arrastra la aguja, o usa las flechas del teclado, para elegir una dirección.",
+        "said": "{d} grados, {dir}"
+      },
+      "dial": {
+        "value": "Valor"
+      },
+      "hardware": {
+        "busy": "ocupada",
+        "idle": "libre",
+        "waiting": "en espera",
+        "failed": "falló",
+        "session": "sesión",
+        "none": "sin GPU",
+        "unknown": "memoria desconocida",
+        "memory": "{used} de {total} {unit}",
+        "gpu": "{n} GPU",
+        "gpus": "{n} GPU"
+      },
+      "model": {
+        "training": "entrenando ahora",
+        "answering": "solo responde, nada se entrena",
+        "answeringBrief": "solo responde",
+        "step": "paso {step}",
+        "stepOf": "paso {step} de {of}",
+        "frozen": "congelado",
+        "trained": "entrenado"
+      },
+      "feynman": {
+        "choose": "Elige un diagrama",
+        "vertices": {
+          "one": "{n} vértice",
+          "other": "{n} vértices"
+        },
+        "loops": {
+          "one": "{n} lazo",
+          "other": "{n} lazos"
+        },
+        "tree": "sin lazos",
+        "picture": "{name}: un diagrama de Feynman, {facts}",
+        "unnamed": "Sin nombre",
+        "amplitude": "Amplitud, en esquema",
+        "amplitudeNote": "El número de cada vértice y un factor por cada línea entre vértices. No se integra nada.",
+        "broken": "Por qué este diagrama no está permitido",
+        "starter": {
+          "electron-scattering": "Dispersión de electrones",
+          "muon-pair": "Electrón y positrón a un par de muones",
+          "beta-decay": "Desintegración beta",
+          "magnetic-moment": "El momento magnético del electrón, a un lazo",
+          "vacuum-polarization": "Polarización del vacío",
+          "gluon-fusion": "Dos gluones a un Higgs, por un lazo de quark top",
+          "higgs-to-photons": "Un Higgs a dos fotones, por un lazo de W"
+        },
+        "p": {
+          "syntax": "Línea {n}: \"{text}\" no es una línea de un diagrama. Escribe una partícula y luego dónde empieza y dónde termina, como en \"e in -> a\".",
+          "particle": "Línea {n}: no hay ninguna partícula llamada \"{name}\".",
+          "vertex-name": "Línea {n}: \"{name}\" no puede ser el nombre de un vértice. Una línea empieza en \"in\" o en un vértice y termina en un vértice o en \"out\".",
+          "no-vertex": "Línea {n}: una línea debe tocar un vértice. Esta va de in a out.",
+          "at-range": "Línea {n}: un lugar son dos números de 0 a 100, a lo ancho y hacia abajo.",
+          "at-vertex": "Línea {n}: ninguna línea toca un vértice llamado \"{vertex}\".",
+          "empty": "Todavía no hay líneas.",
+          "label": "Línea {n}: \"{label}\" no puede ser una etiqueta. Una etiqueta tiene de una a cuatro letras o cifras, como \"1\" o \"p1\".",
+          "label-internal": "Línea {n}: solo una línea que entra o que sale puede llevar etiqueta, y esta va entre dos vértices.",
+          "label-twice": "Línea {n}: otra línea del mismo lado ya lleva la etiqueta \"{label}\".",
+          "ends": "Línea {id}: una línea interna termina en dos vértices, y una entrante o saliente en uno.",
+          "legs": {
+            "one": "Vértice {vertex}: aquí se encuentra {n} línea. Un vértice une tres o cuatro.",
+            "other": "Vértice {vertex}: aquí se encuentran {n} líneas. Un vértice une tres o cuatro."
+          },
+          "not-allowed": "Vértice {vertex}: {legs} no se encuentran en ningún vértice del Modelo Estándar.",
+          "charge": "Vértice {vertex}: la carga no se conserva. Entra {in} y sale {out}.",
+          "quark": "Vértice {vertex}: una línea de quark no es continua. Flechas que entran: {in}. Flechas que salen: {out}.",
+          "lepton": "Vértice {vertex}: una línea de leptón no es continua. Flechas que entran: {in}. Flechas que salen: {out}.",
+          "colour": "Vértice {vertex}: el color termina aquí. {particle} lleva color y nada más en este vértice lo lleva."
+        }
+      },
+      "hold": {
+        "how": "Mantén pulsado {s} segundos",
+        "done": "Confirmado"
+      },
+      "imu": {
+        "level": {
+          "ask": "Usar el sensor de inclinación del teléfono",
+          "missing": "Aquí no hay sensor de inclinación. Arrastra la burbuja, o usa las flechas del teclado, para fijar una inclinación.",
+          "askNote": "Toca el botón para seguir al teléfono. Mientras tanto, arrastra la burbuja.",
+          "deniedNote": "El teléfono no dejó usar el sensor de inclinación. Arrastra la burbuja en su lugar.",
+          "liveNote": "Siguiendo al teléfono. Déjalo plano, con la pantalla hacia arriba, para encontrar el nivel.",
+          "label": "Inclinación",
+          "level": "Nivelado",
+          "off": "fuera de nivel",
+          "levelSaid": "nivelado",
+          "offSaid": "{n} grados fuera de nivel, {says}",
+          "topUp": "borde superior arriba {n}°",
+          "topDown": "borde superior abajo {n}°",
+          "right": "lado derecho abajo {n}°",
+          "left": "lado izquierdo abajo {n}°",
+          "topUpSaid": "borde superior arriba {n} grados",
+          "topDownSaid": "borde superior abajo {n} grados",
+          "rightSaid": "lado derecho abajo {n} grados",
+          "leftSaid": "lado izquierdo abajo {n} grados"
+        },
+        "gyro": {
+          "ask": "Usar el giroscopio del teléfono",
+          "missing": "Aquí no hay giroscopio. En un teléfono, esto muestra lo rápido que se está girando.",
+          "askNote": "Toca el botón para leer el giroscopio del teléfono.",
+          "deniedNote": "El teléfono no dejó usar el giroscopio.",
+          "liveNote": "Gira el teléfono. Cada barra es una forma de girar.",
+          "label": "Velocidad de giro",
+          "spin": "Rotación",
+          "spinHow": "en plano, como un dial",
+          "tip": "Cabeceo",
+          "tipHow": "la parte de arriba hacia ti o hacia fuera",
+          "roll": "Balanceo",
+          "rollHow": "de lado a lado",
+          "perSecond": "° por segundo",
+          "still": "sin girar",
+          "slow": "girando despacio",
+          "turning": "girando",
+          "fast": "girando rápido"
+        },
+        "accel": {
+          "ask": "Usar el acelerómetro del teléfono",
+          "missing": "Aquí no hay acelerómetro. En un teléfono, esto muestra con qué fuerza se empuja y hacia dónde.",
+          "askNote": "Toca el botón para leer el acelerómetro del teléfono.",
+          "deniedNote": "El teléfono no dejó usar el acelerómetro.",
+          "liveNote": "El punto se mueve hacia donde se empuja el teléfono. En un coche, eso es frenar, acelerar y tomar curvas.",
+          "rest": "en reposo",
+          "gentle": "un empuje suave",
+          "firm": "un empuje firme",
+          "hard": "una sacudida fuerte",
+          "peak": "el más fuerte hasta ahora {g} g",
+          "gravity": "este teléfono no separa la gravedad",
+          "said": "Empuje sobre el teléfono: {g} g, {feel}"
+        }
+      },
+      "measure": {
+        "go": "Medir con la cámara",
+        "drop": "Marcar un punto",
+        "undo": "Deshacer",
+        "done": "Listo",
+        "start": "Mueve el teléfono despacio sobre un suelo o una mesa hasta que el anillo se asiente en él.",
+        "ready": "Mide lo que ve la cámara: una mesa, una puerta, una habitación. Acierta con un margen de unos pocos centímetros en un par de metros.",
+        "noIphone": "Medir con la cámara necesita WebXR AR, que Safari en el iPhone no tiene. La app Medidas del propio iPhone lo hace.",
+        "noXr": "Medir con la cámara necesita WebXR AR: Chrome en un teléfono Android con Servicios de Google Play para RA. Este navegador no lo tiene.",
+        "failed": "La vista de la cámara no se pudo iniciar ({why}).",
+        "stretches": {
+          "one": "{n} tramo, {total} en total; el último {last}",
+          "other": "{n} tramos, {total} en total; el último {last}"
+        },
+        "other": "Ahora el otro extremo: muévete hasta allí y toca.",
+        "first": "Toca donde empieza la medida."
+      },
+      "param": {
+        "of": "{i} de {n}",
+        "choose": "Elegir",
+        "said": {
+          "one": "{label}: {value}, {i} de {n} opción",
+          "other": "{label}: {value}, {i} de {n} opciones"
+        },
+        "saidNone": {
+          "one": "{label}: sin elegir, {n} opción",
+          "other": "{label}: sin elegir, {n} opciones"
+        }
+      },
+      "params": {
+        "choose": "elegir",
+        "none": "sin elegir",
+        "said": {
+          "one": "{label}: {value}, {n} opción",
+          "other": "{label}: {value}, {n} opciones"
+        },
+        "more": "Más"
+      },
+      "pick": {
+        "choose": "Elegir archivos",
+        "camera": "Hacer una foto",
+        "drop": "o suéltalos aquí, o pégalos. ",
+        "picked": "Elegiste {name}",
+        "pickedMany": {
+          "one": "Elegiste {n} archivo",
+          "other": "Elegiste {n} archivos"
+        }
+      },
+      "reader": {
+        "role": "lector",
+        "passage": "Este pasaje",
+        "remove": "Quitar",
+        "end": "Fin",
+        "of": "{i} de {n}",
+        "highlight": "Resaltar en {color}",
+        "highlighted": "Resaltado en {color}",
+        "color": {
+          "yellow": "amarillo",
+          "pink": "rosa",
+          "blue": "azul",
+          "green": "verde"
+        }
+      },
+      "scan": {
+        "go": "Escanear con la cámara",
+        "stop": "Parar",
+        "light": "Luz",
+        "photo": "Leer una foto",
+        "noCamera": "Aquí no hay cámara que esta página pueda usar. Una foto de un código se lee igual.",
+        "hidden": "Se paró mientras la página no estaba a la vista.",
+        "asking": "Pidiendo la cámara…",
+        "refused": "Se denegó la cámara. Permítela para este sitio para escanear, o lee una foto del código en su lugar.",
+        "none": "Aquí no hay cámara. Una foto de un código se lee igual.",
+        "failed": "La cámara no se pudo iniciar ({why}).",
+        "point": "Apunta la cámara a un código. Se lee solo.",
+        "reading": "Leyendo la imagen…",
+        "notPicture": "Ese archivo no es una imagen que este navegador pueda abrir.",
+        "noCode": "No se encontró ningún código en esa imagen. Una foto más nítida o más cercana puede leerse.",
+        "readKit": "Leído: un código de versión {version}, nivel {level}.",
+        "read": "Leído."
+      },
+      "scrub": {
+        "time": "Tiempo",
+        "day": "Día",
+        "span": "{from} a {to}"
+      },
+      "ticker": {
+        "latest": "Lo último",
+        "back": "Anterior",
+        "next": "Siguiente",
+        "pause": "Pausa",
+        "play": "Reanudar"
+      },
+      "look": {
+        "view": "La vista, con el horizonte y los puntos dibujados encima",
+        "go": "Mirar con la cámara",
+        "follow": "Seguir al teléfono",
+        "full": "Pantalla completa",
+        "reset": "Restablecer la vista",
+        "stop": "Parar",
+        "groundLabel": "El suelo bajo el horizonte",
+        "levelLabel": "Mantener el horizonte nivelado cuando el teléfono gira",
+        "zoom": "Zoom",
+        "levelOn": "Nivelar: sí",
+        "levelOff": "Nivelar: no",
+        "ground": {
+          "off": "Suelo: no",
+          "shade": "Suelo: sombreado",
+          "solid": "Suelo: sólido"
+        },
+        "up": "{alt}° arriba",
+        "facingUp": "Mirando al {dir}, {alt}° hacia arriba{zoom}.",
+        "facingDown": "Mirando al {dir}, {alt}° hacia abajo{zoom}.",
+        "zoomIn": ", ampliado {z}×",
+        "zoomOut": ", reducido a {z}×",
+        "inView": "A la vista: {list}.",
+        "noSensor": "Aquí no hay sensor de orientación: arrastra la vista, o usa las flechas del teclado, para mirar alrededor.",
+        "noCamera": "Aquí no hay cámara que esta página pueda usar: los puntos se dibujan sobre una vista lisa.",
+        "refused": "Se denegó la cámara, así que los puntos se dibujan sobre una vista lisa. Permite la cámara para este sitio para ver a través de ella.",
+        "failed": "La cámara no se pudo iniciar, así que los puntos se dibujan sobre una vista lisa.",
+        "denied": "El teléfono no dejó usar su sensor de orientación. Arrastra la vista para mirar alrededor.",
+        "tapFollow": "Toca Seguir al teléfono para que la vista gire con él.",
+        "noCompass": "No llegaron lecturas de brújula, así que la vista no sabe dónde está el norte. Arrástrala para mirar alrededor."
+      },
+      "sensors": {
+        "start": "Empezar",
+        "stop": "Parar",
+        "offNote": "Desactivado en los ajustes de tu dispositivo.",
+        "noneNote": "Este navegador no lo ofrece.",
+        "deniedNote": "Dijiste que no, o lo dijo el navegador. Cámbialo en los ajustes del sitio del navegador.",
+        "state": {
+          "ready": "Listo",
+          "live": "En directo",
+          "off": "Apagado",
+          "denied": "No permitido",
+          "none": "No hay en este dispositivo",
+          "waiting": "Iniciando"
+        },
+        "sensor": {
+          "title": "Sensor"
+        },
+        "gps": {
+          "title": "Posición",
+          "ready": "Dónde estás, a qué velocidad y hacia dónde, según el GPS del teléfono. Pide tu ubicación.",
+          "unknown": "velocidad desconocida",
+          "still": "quieto",
+          "moving": "{mph} mph",
+          "toward": "{mph} mph hacia el {dir}",
+          "within": "con un margen de {ft} ft",
+          "up": "a {ft} ft de altura",
+          "lost": "Se perdió la señal: {why}"
+        },
+        "motion": {
+          "title": "Movimiento",
+          "ready": "Con qué fuerza se agita o se sacude el teléfono, según su acelerómetro y su giroscopio.",
+          "none": "Aquí no hay sensor de movimiento.",
+          "still": "quieto",
+          "moving": "en movimiento",
+          "shaking": "agitándose",
+          "jolt": "sacudida fuerte",
+          "turning": "girando {n}° por segundo",
+          "noReadings": "No llegaron lecturas de movimiento. Este dispositivo no tiene un acelerómetro que el navegador pueda leer."
+        },
+        "sound": {
+          "title": "Nivel de sonido",
+          "ready": "Cuánto ruido hay a tu alrededor, según el micrófono: viento, granizo, un estruendo. No se graba nada.",
+          "live": "Relativo al máximo del micrófono, no es un sonómetro calibrado. No se graba nada.",
+          "learning": "aprendiendo el nivel de silencio del lugar…",
+          "above": "{n} dB sobre el silencio de este lugar"
+        },
+        "light": {
+          "title": "Luz",
+          "ready": "Cuánta luz hay, leída de la imagen de la cámara trasera. La imagen se queda en este teléfono.",
+          "live": "Brillo de la imagen de la cámara, no es un fotómetro calibrado. No se graba nada.",
+          "view": "Lo que ve la cámara",
+          "dark": "oscuro",
+          "dim": "penumbra",
+          "day": "luz de día o luz interior",
+          "bright": "mucha luz"
+        },
+        "battery": {
+          "title": "Batería",
+          "none": "Este navegador no lo dice (Safari y Firefox lo mantienen en privado).",
+          "hm": "{h} h {m} min",
+          "full": "cargando, llena en {t}",
+          "charging": "cargando",
+          "left": "quedan unas {t}",
+          "on": "con batería"
+        },
+        "network": {
+          "title": "Conexión",
+          "mbps": "unos {n} Mbps",
+          "rtt": "{n} ms de ida y vuelta",
+          "saver": "ahorro de datos activado",
+          "online": "En línea",
+          "offline": "Sin conexión",
+          "noSpeed": "el navegador no da la velocidad aquí",
+          "cached": "la app sigue funcionando con lo último que vio"
+        },
+        "clock": {
+          "title": "Hora"
+        },
+        "wake": {
+          "title": "Pantalla",
+          "start": "Mantener la pantalla encendida",
+          "stop": "Dejar que se apague",
+          "ready": "La pantalla se apaga como siempre. Mantenla encendida para un panel en el coche.",
+          "live": "Sigue encendida mientras esta página está delante. Se suelta cuando cambias a otra y vuelve a activarse cuando regresas.",
+          "none": "Este navegador no puede mantener la pantalla encendida.",
+          "on": "Encendida"
+        },
+        "torch": {
+          "title": "Linterna",
+          "start": "Encender la luz",
+          "stop": "Apagarla",
+          "ready": "La luz junto a la cámara, como linterna.",
+          "live": "Encendida mientras esta página está delante.",
+          "none": "Aquí no hay cámara que esta página pueda usar.",
+          "iphone": "Safari en el iPhone no puede encender la luz desde una página web. El Centro de control sí puede.",
+          "cannot": "Este navegador no puede encender la luz de esta cámara.",
+          "on": "Encendida"
+        },
+        "nfc": {
+          "title": "NFC",
+          "start": "Leer una etiqueta",
+          "ready": "Acerca una etiqueta o pegatina NFC a la parte trasera del teléfono y su contenido aparecerá aquí.",
+          "live": "Esperando una etiqueta: acércala a la parte trasera del teléfono.",
+          "none": "Web NFC solo está en Chrome en teléfonos Android.",
+          "media": "{type}, {n} bytes",
+          "empty": "Una etiqueta vacía",
+          "records": {
+            "one": "{n} registro",
+            "other": "{n} registros"
+          },
+          "serial": "número de serie {serial}",
+          "unreadable": "Ilegible",
+          "noNdef": "Había una etiqueta, pero no tiene datos NDEF que una página pueda leer."
+        }
+      }
+    },
+    "zoo": {
+      "status": {
+        "shipped": "en uso",
+        "draft": "borrador",
+        "idea": "idea"
+      },
+      "markup": "Marcado",
+      "usedOn": "Se usa en:"
+    },
+    "conn": {
+      "live": "En vivo",
+      "stale": "Nada nuevo",
+      "unreachable": "{what} inalcanzable",
+      "stream": "Transmisión",
+      "offline": "Sin conexión",
+      "connecting": "Conectando"
+    },
+    "macros": {
+      "label": "Macros",
+      "unset": "Libre",
+      "unsetLower": "libre",
+      "slotSetting": "Casilla {n}: {what}. Toca o desliza para cambiarla.",
+      "slotUnset": "Casilla {n}, libre. Toca para asignarla.",
+      "doneLabel": "Terminar de asignar las macros",
+      "setLabel": "Asignar las macros",
+      "done": "Listo",
+      "set": "Asignar"
+    },
+    "pad": {
+      "title": "Apps",
+      "none": "No hay apps que mostrar aquí: esta versión no tiene su lista."
+    },
+    "close": "Cerrar",
+    "deck": {
+      "more": "Más",
+      "moreAria": "Más: todas las opciones, en un cajón. Toca, o desliza hacia arriba.",
+      "readMore": "+{n} más"
+    },
+    "tile": {
+      "sep": ": "
+    },
+    "notebook": {
+      "none": "Aún no hay nada aquí.",
+      "pick": "Elige una entrada para leerla.",
+      "all": "Todas las entradas",
+      "reading": "Leyendo",
+      "failed": "No se pudo leer esa entrada. {why}",
+      "again": "Intentar de nuevo",
+      "size": "{kb} KB",
+      "kind": {
+        "measured": "Medido",
+        "inferred": "Inferido",
+        "model": "Salida de un modelo"
+      }
+    },
+    "telemetry": {
+      "label": "Telemetría",
+      "why": {
+        "dev": "dev",
+        "debug": "depuración",
+        "experimental": "experimental"
+      },
+      "wait": "contando fotogramas",
+      "fps": "{n} fps",
+      "ms": "{ms} ms por fotograma, peor {worst} ms",
+      "mem": "memoria del script {mb} MB",
+      "noMem": "memoria: este navegador no lo dice",
+      "device": ", dispositivo {gb} GB",
+      "cel": {
+        "one": "{n} personaje, {parts} partes, {shown} visibles",
+        "other": "{n} personajes, {parts} partes, {shown} visibles"
+      }
+    },
+    "feedline": {
+      "catching": "Reconectando con {what}: leyendo lo que faltó.",
+      "partial": "{what}: llegan los nuevos, pero no se pudieron leer los anteriores.",
+      "waits": "{what}: {n} nuevos."
+    },
+    "feed": {
+      "what": "el canal",
+      "connecting": "Conectando con {what}.",
+      "live": "En vivo: {what}.",
+      "retrying": "Se cortó la conexión con {what}. Intentando de nuevo.",
+      "offline": "Sin conexión. {what} sigue cuando vuelva.",
+      "new": "{n} nuevos: mostrarlos",
+      "newOne": "1 nuevo: mostrarlo",
+      "dropped": "{n} mensajes no se pudieron leer y se omitieron.",
+      "droppedOne": "1 mensaje no se pudo leer y se omitió."
+    },
+    "link": {
+      "outside": "sale de este sitio hacia {host}"
+    },
+    "value": {
+      "cut": "(cortado aquí: se muestran {shown} de {of} caracteres)",
+      "yes": "sí",
+      "no": "no"
+    },
+    "source": {
+      "what": "los datos de la página",
+      "reading": "Leyendo {what}",
+      "slow": "Aún leyendo {what}. Está tardando más de lo habitual.",
+      "failed": "No se pudo leer {what}: {why}.",
+      "failedOld": "No se pudo leer {what}: {why}. Lo que se muestra es de antes.",
+      "limited": "Demasiadas solicitudes por ahora. Se leerá {what} de nuevo en {n} s.",
+      "limitedOld": "Demasiadas solicitudes por ahora. Lo que se muestra es de antes; se leerá {what} de nuevo en {n} s.",
+      "empty": "Nada que mostrar: {what} no tenía filas.",
+      "again": "Intentar de nuevo",
+      "members": "Ver {what}",
+      "refused": "Tu cuenta no puede ver {what}.",
+      "why": {
+        "status": "el servidor respondió {status}",
+        "notFound": "no hay nada en esa dirección (404)",
+        "network": "la red no dio respuesta",
+        "timeout": "no llegó respuesta a tiempo",
+        "shape": "la respuesta no eran datos",
+        "list": "la respuesta no era la lista que lee esta página",
+        "map": "la respuesta no era lo que lee esta página",
+        "address": "la dirección no es una que esta página pueda leer",
+        "missing": "a la respuesta le faltaba algo que esta página necesita",
+        "none": "la respuesta no tenía filas y esta página las necesita",
+        "limited": "el servidor siguió respondiendo que había demasiadas solicitudes"
+      }
+    },
+    "paging": {
+      "row": "fila",
+      "rows": "filas",
+      "label": "Páginas de {unit}",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "of": "Página {page} de {pages}",
+      "jump": "Ir a la página",
+      "go": "Ir",
+      "count": "{n} {unit} en total",
+      "failed": "No se pudo leer esta página: {why}.",
+      "again": "Reintentar",
+      "reading": "Leyendo la primera página.",
+      "sortBy": "Ordenar por {col}",
+      "sortedUp": "{col}, de menor a mayor: pulsa para de mayor a menor",
+      "sortedDown": "{col}, de mayor a menor: pulsa para de menor a mayor",
+      "sortLabel": "Ordenar por",
+      "ownOrder": "El orden de la lista",
+      "lowFirst": "De menor a mayor",
+      "highFirst": "De mayor a menor"
+    },
+    "kinds": {
+      "severity": "gravedad {n} de 3"
+    },
+    "jobSteps": {
+      "done": "hecho",
+      "now": "ahora",
+      "todo": "todavía no",
+      "stopped": "se detuvo aquí",
+      "all": "Todos los pasos están hechos."
+    },
+    "timeline": {
+      "running": "en curso"
+    },
+    "project": {
+      "now": "Ahora",
+      "nothing": "No hay nada en curso.",
+      "last": "Lo último terminado",
+      "failed": "falló:",
+      "far": "{n} de {of}",
+      "open": "Abrir {name}"
+    },
+    "bars": {
+      "noReading": "sin lectura",
+      "inAll": "{n} en total",
+      "also": "También marcado: {list}"
+    },
+    "note": {
+      "info": "Nota",
+      "warn": "Atención",
+      "alert": "Alerta"
+    },
+    "modelDiagram": {
+      "problem": "No se puede dibujar este modelo a partir de su descripción:",
+      "none": "No hay una descripción con la que dibujar este modelo."
+    },
+    "gallery": {
+      "open": "Abrir la imagen: {what}",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "of": "{n} de {of}"
+    },
+    "pic": {
+      "none": "Aún sin imagen"
+    },
+    "mdedit": {
+      "bold": "Negrita",
+      "boldWord": "palabras en negrita",
+      "italic": "Cursiva",
+      "italicWord": "palabras inclinadas",
+      "heading": "Título",
+      "list": "Lista",
+      "numbered": "Lista numerada",
+      "link": "Enlace",
+      "linkWords": "las palabras del enlace",
+      "code": "Código",
+      "codeWord": "código",
+      "quote": "Cita",
+      "tools": "Dar formato a {label}",
+      "view": "Escribir o previsualizar",
+      "write": "Escribir",
+      "preview": "Vista previa",
+      "nothing": "Aún no hay nada que previsualizar.",
+      "left": "Quedan {n} caracteres"
+    },
+    "geo": {
+      "said": "Un mapa: {n} puntos. Arrástralo para girarlo; pellizca o usa los botones + y − para acercar o alejar.",
+      "saidOne": "Un mapa: un punto. Arrástralo para girarlo; pellizca o usa los botones + y − para acercar o alejar.",
+      "saidTrack": "Un mapa: una trayectoria de {n} posiciones. Arrástralo para girarlo; pellizca o usa los botones + y − para acercar o alejar.",
+      "saidTracks": "Un mapa: {tracks} trayectorias con {n} posiciones. Arrástralo para girarlo; pellizca o usa los botones + y − para acercar o alejar.",
+      "saidBoth": "Un mapa: puntos ({n}) y trayectorias ({tracks}). Arrástralo para girarlo; pellizca o usa los botones + y − para acercar o alejar.",
+      "listOne": "El único punto, en una lista",
+      "none": "Nada de esto tiene un lugar que mostrar en el mapa.",
+      "in": "Acercar",
+      "out": "Alejar",
+      "whole": "La Tierra entera",
+      "open": "Abrirlo",
+      "close": "Cerrar",
+      "hint": "Arrastra para girar; pellizca o usa + y − para acercar o alejar; pulsa el mapa y la rueda también acerca.",
+      "keys": "Las flechas mueven, + y − acercan o alejan, 0 muestra la Tierra entera, Escape cierra un punto.",
+      "list": "Los {n} puntos en una lista",
+      "scale": "{label}, de {min} a {max} {unit}"
+    },
+    "plot": {
+      "band": "{v} (de {lo} a {hi})",
+      "open": "Abrir {what}",
+      "none": "sin lectura",
+      "points": "puntos",
+      "marked": "marcado",
+      "right": "escala de la derecha",
+      "hint": "Mueve el puntero o un dedo sobre el gráfico, o dale el foco y usa las flechas, para leerlo.",
+      "hintDots": "Mueve el puntero o un dedo sobre los puntos, o da el foco al gráfico y usa las flechas, para leer uno; púlsalo, o Intro, para abrir su registro.",
+      "hintDotsRead": "Mueve el puntero o un dedo sobre los puntos, o da el foco al gráfico y usa las flechas, para leer uno.",
+      "also": "También marcado: {list}"
+    },
+    "graph": {
+      "said": "{n} nodos y {m} enlaces. Arrastra para moverlo o mover un nodo; pellizca o usa los botones + y − para acercar o alejar; pulsa un nodo para ver sus enlaces.",
+      "types": "Mostrar u ocultar un tipo",
+      "find": "Buscar",
+      "fit": "El grafo entero",
+      "links": "{n} enlaces",
+      "hint": "Arrastra para mover; pellizca o usa + y − para acercar o alejar; arrastra un nodo para colocarlo; pulsa un nodo para ver sus enlaces.",
+      "keys": "Las flechas mueven, + y − acercan o alejan, 0 encuadra el grafo entero, Escape cierra un nodo.",
+      "list": "Los {n} nodos en una lista"
+    },
+    "glossary": {
+      "toggle": "Explicar palabras",
+      "count": {
+        "one": "{n} palabra explicada en esta página",
+        "other": "{n} palabras explicadas en esta página"
+      },
+      "list": "Palabras explicadas en esta página",
+      "none": "Ninguna palabra de esta página tiene explicación",
+      "more": "Leer más",
+      "close": "Cerrar",
+      "failed": "No se pudieron leer las explicaciones"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# The front page, as the kit's starter leaves it (scripts/new-app.sh): one file of plain data, which `bun run gen`
+# compiles into src/gen/ (never edit that). Replace it with what the app is, and add pages beside it: a new file here
+# has its route and its entry in the page table by itself, and its place in the Menu when it names a door (door: here).
+# How to write one: node_modules/@tinymachines/kit/docs/app-language-primer.md. The words' translations are in
+# src/copy/es.json and ja.json, by the keys src/gen/words.json lists.
+page:
+  path: /
+  title: example
+  description: "What this app is and does, in a sentence or two: it is what a search result and a shared link show."
+  kicker: home
+  card: home
+  lede: This page is one file of plain data. The app already installs, works offline and takes a theme.
+
+data:
+  # src/data/start.ts; lang: names the same rows in each other language
+  start: { static: start, export: START, lang: { es: START_ES, ja: START_JA } }
+
+layout:
+  - panel:
+      title: Make it yours
+      blocks:
+        - widget: Facts
+          label: What to change, and where it is
+          rows: $data.start
+        - prose: Look at the [themes](/theme), or [install this app](/app).

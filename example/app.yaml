@@ -1,0 +1,10 @@
+# The app's manifest: what it is, in a few plain fields. kit check holds it to src/app.config.ts; an app's own API
+# serves it at /api/v1/about.
+id: example
+name: example
+site: https://example.invalid
+what: "A kit app, for the kit's own checks."
+show: false
+# Each page's data and its default state are declared in the page table (the sharing engine's chunk 5): kit check opens
+# every page at its default state and fails on a read not declared. The example's pages read nothing of their own.
+data: strict

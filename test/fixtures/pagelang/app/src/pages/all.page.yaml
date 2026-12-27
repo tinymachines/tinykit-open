@@ -1,0 +1,58 @@
+# Everything the language can say, once.
+page:
+  path: /all
+  title: Everything
+  description: Every primitive, every formatter, every kind of state.
+  kicker: fixture
+  index: false
+  card: plain
+  door: main
+  hint: All of it.
+data:
+  rows: { static: things, export: ROWS }
+  first: { static: things, export: ROWS, pointer: /0 }
+state:
+  q: { type: text }
+  n: { type: number, default: 2, param: count }
+  open: { type: flag, in: local, default: true }
+  tone: { type: one-of, options: [teal, ochre], default: teal }
+  picked: { type: set, options: [a, b, c] }
+layout:
+  - section:
+      title: "Rows: {count($data.rows)|plural:row:rows}"
+      id: rows
+      blocks:
+        - widget: Filter
+          label: Find
+          value: $state.q
+          on: { change: { set: { q: $event, n: 2 } } }
+        - widget: Seg
+          label: Tone
+          options: [{ id: teal, label: Teal }, { id: ochre, label: Ochre }]
+          value: $state.tone
+          on: { change: { set: { tone: $event } } }
+        - when: $state.open and not ($state.q == 'x') or count($state.picked) >= 1
+          do:
+            - each: $data.rows
+              where: $item.name contains $state.q and $item.mag > 1 and $item.status in ['live', 'down'] and $item.id != $state.q
+              sort: [-mag, name]
+              limit: $state.n
+              key: id
+              empty: Nothing matches.
+              do:
+                - stack:
+                    - widget: Tag
+                      tone: "{$item.status|map:live=teal,down=ochre,*=grey}"
+                      text: "{$item.name|cut:12|upper}"
+                    - prose: "{$item.when|date:long} {$item.when|time}, {$item.mag|round:1}, {$item.n|number}, {$item.n|bytes}, sum {sum($data.rows.mag)|round:2}"
+  - split:
+      - panel:
+          - widget: Stats
+            children:
+              - { widget: Stat, k: First, v: $data.first.name, unit: of them }
+      - rail:
+          - widget: Paging
+            of: { each: $data.rows, where: $item.mag >= 3 }
+            shown: $state.n
+            step: 2
+            on: { shown: { set: { n: $event } } }

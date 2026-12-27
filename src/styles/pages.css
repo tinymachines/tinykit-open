@@ -1,0 +1,19 @@
+/* The app language's layout (v0, docs/app-language.md): the few classes a page file's layout words compile to, beside
+   the kit's own .panel and .controls. A generated route table imports this file, so an app with no page files never
+   carries it. A hand-written page may use the same classes.
+     .pg-stack   blocks one under another, the kit's --flow apart (a page's own blocks are one)
+     .pg-row     small things side by side, wrapping
+     .pg-split   two columns at a desk's width, one on a phone; with a .pg-rail in it, the rail is the narrow one
+     .pg-rail    the narrow column: what stands beside the main work */
+.pg-stack { display: grid; gap: var(--flow, 14px); min-width: 0; align-content: start; }
+.pg-stack > * { min-width: 0; margin-block: 0; }   /* the gap is the space: no margin on top of it */
+.pg-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; min-width: 0; }
+.pg-row > * { margin-block: 0; }
+.pg-split { display: grid; gap: var(--flow, 14px); min-width: 0; align-items: start; }
+.pg-split > * { min-width: 0; margin-block: 0; }
+.pg-rail { display: grid; gap: var(--flow, 14px); min-width: 0; align-content: start; }
+.pg-rail > * { margin-block: 0; }
+@media (min-width: 900px) {
+  .pg-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-split:has(> .pg-rail) { grid-template-columns: minmax(0, 1fr) 300px; }
+}
